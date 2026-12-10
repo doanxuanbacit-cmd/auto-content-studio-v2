@@ -19,7 +19,8 @@ from .voice import VoicePipeline, get_whisper
 log = get_logger("engines")
 ROOT = Path(__file__).resolve().parents[2]
 REMOTION_DIR = ROOT / "remotion"
-CHAINS = {"ffmpeg": ["ffmpeg"], "remotion": ["remotion", "hyperframes", "ffmpeg"], "hyperframes": ["hyperframes", "ffmpeg"]}
+CHAINS = {"ffmpeg": ["ffmpeg"], "remotion": ["remotion", "hyperframes", "ffmpeg"], "hyperframes": ["hyperframes", "ffmpeg"],
+          "remotion_only": ["remotion"]}   # chỉ Remotion v3, tắt HyperFrames + FFmpeg (bật lại: đặt biến về "remotion")
 LEAD, GAP, TAIL = 0.15, 0.25, 0.8
 
 
