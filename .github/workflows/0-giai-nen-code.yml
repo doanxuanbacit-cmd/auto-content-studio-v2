@@ -1,4 +1,4 @@
-name: 0-giai-nen-code   # chỉ dùng 1 lần: giải nén file zip code vừa tải lên web
+name: 0-giai-nen-code   # chỉ dùng 1 lần: giải nén auto-content-studio.zip vừa tải lên web
 on: workflow_dispatch
 jobs:
   unpack:
@@ -8,11 +8,9 @@ jobs:
         with:
           token: ${{ secrets.GH_ADMIN_TOKEN }}
       - run: |
-          Z="$(ls -1 *.zip 2>/dev/null | head -n1)"
-          test -n "$Z" || { echo "Chưa thấy file zip trong repo"; exit 1; }
-          unzip -oq "$Z" -d /tmp/x
-          SRC=/tmp/x; [ -d /tmp/x/auto-content-studio ] && SRC=/tmp/x/auto-content-studio
-          cp -a "$SRC"/. .
-          git rm -q --cached "$Z" || true; rm -f "$Z"
+          test -f auto-content-studio.zip || { echo "Chưa thấy auto-content-studio.zip trong repo"; exit 1; }
+          unzip -oq auto-content-studio.zip -d /tmp/x
+          cp -a /tmp/x/auto-content-studio/. .
+          rm -f auto-content-studio.zip
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
           git add -A && git commit -m "Giải nén code auto-content-studio" && git push

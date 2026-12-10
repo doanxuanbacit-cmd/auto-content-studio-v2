@@ -1,0 +1,14 @@
+name: keepalive   # GitHub tắt workflow định kỳ của repo public sau 60 ngày không có hoạt động
+on:
+  schedule: [{ cron: "0 2 1 * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          date -u > .github/heartbeat
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add .github/heartbeat && git commit -m "heartbeat" && git push || true

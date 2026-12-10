@@ -1,0 +1,2 @@
+# Giọng VieNeu (CPU, ONNX). Cài riêng để job nhẹ (collect/publish) không phải tải model.
+vieneu

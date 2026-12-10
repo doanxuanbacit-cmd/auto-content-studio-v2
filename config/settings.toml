@@ -1,0 +1,225 @@
+# Cấu hình KHÔNG bí mật. Khóa bí mật chỉ nằm ở biến môi trường / GitHub Secrets.
+[general]
+timezone = "Asia/Ho_Chi_Minh"
+dedupe_days = 30
+late_tolerance_minutes = 180      # quá giờ đăng > 3h thì bỏ, báo Telegram
+min_gap_same_channel_minutes = 120
+max_attempts = 3
+
+[llm]
+# CHỈ dùng Claude. Nguồn chính: scheduled task 03:50 của gói Claude ghi GOI-VIDEO/YYYY-MM-DD.json lên Drive.
+# Dự phòng: Claude API cho phần thiếu. Kiểm tra ID model và giá hiện hành trong Console trước khi đổi.
+primary_json = "GOI-VIDEO/{day}.json"
+models_script = ["claude-sonnet-4-5"]
+models_light = ["claude-haiku-4-5"]
+web_search_tool = "web_search_20250305"
+max_searches = 8
+max_output_tokens = 16000
+max_calls_per_day = 6
+monthly_budget_usd = 12.0       # trần mềm trong code; trần cứng 15 US$ đặt ở Console
+timeout_seconds = 300
+use_llm_legal_review = false   # luật cứng trong code luôn chạy; bật true sẽ tốn thêm 1 lượt API/kịch bản
+
+[llm.prices]                    # US$ / 1 triệu token [vào, ra] – đối chiếu https://platform.claude.com/docs/en/about-claude/pricing
+"claude-sonnet-4-5" = [3.0, 15.0]
+"claude-haiku-4-5" = [1.0, 5.0]
+default = [3.0, 15.0]
+web_search_per_1k = 10.0
+
+[publish]
+# private = chạy thử thật: Facebook Reels lưu NHÁP, YouTube để RIÊNG TƯ, không bình luận link.
+# public  = chỉ đổi khi anh Bắc duyệt (biến GitHub STUDIO_VISIBILITY=public sẽ ghi đè).
+visibility = "private"
+
+[news]
+max_items = 20
+rss = [   # chỉ dùng khi lịch Claude 03:50 không chạy (dự phòng offline)
+  "https://huggingface.co/blog/feed.xml",
+  "https://github.blog/feed/",
+  "https://blog.google/technology/ai/rss/",
+]
+
+[products]
+source = "csv"                 # "shopee_api" khi có App ID/Secret Shopee Affiliate Open API; "csv" = KHO-LINK.csv
+csv_name = "KHO-LINK.csv"
+keywords = ["micro cài áo", "giá đỡ laptop", "đèn led quay video", "bàn phím không dây", "chuột không dây",
+            "ổ cứng di động", "hub usb type c", "tai nghe bluetooth", "sạc dự phòng", "đèn bàn học", "chân máy điện thoại", "balo laptop"]
+min_rating = 4.7
+min_sales = 300
+allowed_shop_types = ["mall", "preferred"]
+per_day_candidates = 15
+allow_product_images = false   # ảnh của shop: mặc định KHÔNG dùng (mục 10.1g) cho tới khi kiểm tra điều khoản
+
+[brand.bma]
+name_bar = "DOÃN XUÂN BẮC – Founder Việt Anh Technology"
+logo_text = "BẬT MÍ AI"
+hashtags = "#BậtMíAI #VietAnhTechnology"
+voice = "Hải Đăng"             # tên giọng VieNeu; xem Vieneu().list_preset_voices()
+accent = ["#2563EB", "#7C3AED", "#059669", "#DC2626", "#D97706"]
+
+[brand.cn]
+label = "TIẾP THỊ LIÊN KẾT"
+logo_text = "DEAL NGON MỖI NGÀY"
+hashtags = "#DealNgonMỗiNgày #SănDeal"
+voice = ""                     # PHẢI khác giọng BMA; để trống = giọng mặc định thứ 2 trong danh sách
+accent = ["#EA580C", "#16A34A", "#0891B2"]
+
+[render]
+width = 1080
+height = 1920
+fps = 30
+target_lufs = -14.0
+lufs_tolerance = 1.5
+min_seconds = 15
+max_seconds = 95
+font_regular = "assets/fonts/BeVietnamPro-Regular.ttf"
+font_bold = "assets/fonts/BeVietnamPro-Bold.ttf"
+font_fallback = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+font_fallback_bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+[backup]
+min_bma = 5
+min_cn = 5
+
+# 3 lô dựng (giờ VN), khớp mục 5 CHIEN-LUOC-VIDEO_v2
+[batches]
+"1" = ["BMA-01", "BMA-02", "CN-01", "CN-02"]
+"2" = ["BMA-03", "BMA-04", "CN-03", "CN-04"]
+"3" = ["BMA-05", "CN-05"]
+
+# ---- Lịch đăng (mục 4 v2). Kênh đích: xem [channels]. ----
+[[schedule.bma]]
+code = "BMA-01"
+pillar = "p1"
+fb_profile = "07:00"
+page = "fb_page_bma"
+page_time = "07:30"
+tiktok = "07:15"
+youtube = "07:45"
+
+[[schedule.bma]]
+code = "BMA-02"
+pillar = "p2"
+fb_profile = "11:30"
+page = "fb_page_bma"
+page_time = "12:00"
+tiktok = "12:00"
+youtube = "12:30"
+
+[[schedule.bma]]
+code = "BMA-03"
+pillar = "p5"
+fb_profile = "14:30"
+page = "fb_page_vat"
+page_time = "15:00"
+tiktok = "15:00"
+youtube = "15:30"
+
+[[schedule.bma]]
+code = "BMA-04"
+pillar = "p34"
+fb_profile = "18:00"
+page = "fb_page_bma"
+page_time = "18:30"
+tiktok = "18:30"
+youtube = "18:00"
+
+[[schedule.bma]]
+code = "BMA-05"
+pillar = "p1"
+fb_profile = "20:30"
+page = "alt:fb_page_vat|fb_page_bma"   # ngày chẵn | ngày lẻ
+page_time = "21:00"
+tiktok = "21:00"
+youtube = "20:30"
+
+[[schedule.cn]]
+code = "CN-01"
+kind = "meo"
+page_time = "08:00"
+tiktok = "08:15"
+youtube = "08:30"
+
+[[schedule.cn]]
+code = "CN-02"
+kind = "review"
+page_time = "12:15"
+tiktok = "12:30"
+youtube = "12:45"
+
+[[schedule.cn]]
+code = "CN-03"
+kind = "top3"
+page_time = "16:30"
+tiktok = "17:00"
+youtube = "16:00"
+
+[[schedule.cn]]
+code = "CN-04"
+kind = "review"
+page_time = "19:30"
+tiktok = "19:45"
+youtube = "19:00"
+
+[[schedule.cn]]
+code = "CN-05"
+kind = "top3"
+page_time = "21:45"
+tiktok = "22:00"
+youtube = "21:30"
+
+# ---- Kênh và cách đăng ----
+# mode: api = đăng bằng API chính thức | inbox = TikTok gửi bản nháp vào hộp thư (creator bấm đăng)
+#       direct = TikTok Direct Post (chỉ khi app đã qua audit) | manual = hàng chờ + Telegram 1 chạm
+[channels.fb_profile]
+mode = "manual"            # Graph API không cho đăng lên trang cá nhân
+label = "Trang cá nhân Doãn Xuân Bắc"
+
+[channels.fb_page_bma]
+mode = "api"
+label = "Page Bật Mí AI"
+page_id_env = "FB_PAGE_ID_BMA"
+token_env = "FB_PAGE_TOKEN_BMA"
+
+[channels.fb_page_vat]
+mode = "api"
+label = "Page Việt Anh Technology"
+page_id_env = "FB_PAGE_ID_VAT"
+token_env = "FB_PAGE_TOKEN_VAT"
+
+[channels.fb_page_cn]
+mode = "api"
+label = "Page Deal Ngon Mỗi Ngày"
+page_id_env = "FB_PAGE_ID_CN"
+token_env = "FB_PAGE_TOKEN_CN"
+
+[channels.fb_page_cty]
+mode = "api"
+label = "Page Công ty Công nghệ Việt Anh"
+page_id_env = "FB_PAGE_ID_CTY"
+token_env = "FB_PAGE_TOKEN_CTY"
+
+[channels.tiktok_bma]
+mode = "manual"            # đổi "inbox" khi app có scope video.upload; "direct" khi đã qua audit
+label = "TikTok @doanxuanbacit"
+token_key = "tiktok_bma"
+
+[channels.tiktok_cn]
+mode = "manual"
+label = "TikTok Deal Ngon Mỗi Ngày"
+token_key = "tiktok_cn"
+
+[channels.youtube_bma]
+mode = "api"
+label = "YouTube doanxuanbacit"
+refresh_env = "YT_REFRESH_TOKEN_BMA"
+
+[channels.youtube_cn]
+mode = "api"
+label = "YouTube Deal Ngon Mỗi Ngày (@dealngonmoingay84)"
+refresh_env = "YT_REFRESH_TOKEN_CN"
+
+[channels.shopee_video]
+mode = "manual"            # Shopee Video không có API đăng công khai
+label = "Shopee Video (Deal Ngon Mỗi Ngày)"
+enabled = false

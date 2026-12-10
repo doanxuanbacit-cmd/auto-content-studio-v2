@@ -1,0 +1,44 @@
+name: 9-chay-thu-nhap   # chạy thật end-to-end ở chế độ NHÁP/RIÊNG TƯ, 1 nút
+on: workflow_dispatch
+concurrency: { group: studio-state, cancel-in-progress: false }
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      PYTHONPATH: src
+      STUDIO_DRY_RUN: "0"
+      STUDIO_VISIBILITY: private          # cố định: lần chạy thử KHÔNG bao giờ đăng công khai
+      STUDIO_FORCE_DUE: "1"
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      DRIVE_ROOT_FOLDER_ID: ${{ secrets.DRIVE_ROOT_FOLDER_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN_BMA: ${{ secrets.YT_REFRESH_TOKEN_BMA }}
+      YT_REFRESH_TOKEN_CN: ${{ secrets.YT_REFRESH_TOKEN_CN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FB_PAGE_ID_BMA: ${{ secrets.FB_PAGE_ID_BMA }}
+      FB_PAGE_TOKEN_BMA: ${{ secrets.FB_PAGE_TOKEN_BMA }}
+      FB_PAGE_ID_VAT: ${{ secrets.FB_PAGE_ID_VAT }}
+      FB_PAGE_TOKEN_VAT: ${{ secrets.FB_PAGE_TOKEN_VAT }}
+      FB_PAGE_ID_CN: ${{ secrets.FB_PAGE_ID_CN }}
+      FB_PAGE_TOKEN_CN: ${{ secrets.FB_PAGE_TOKEN_CN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt -r requirements-tts.txt
+      - run: |
+          mkdir -p assets/fonts
+          for w in Regular Bold; do curl -fsSL -o assets/fonts/BeVietnamPro-$w.ttf https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-$w.ttf; done
+      - run: python -m studio collect --date $(date +%F)
+      - run: python -m studio plan --date $(date +%F)
+      - run: python -m studio render --batch 1 --date $(date +%F)
+      - run: python -m studio publish
+      - run: python -m studio report --kind evening

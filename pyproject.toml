@@ -1,0 +1,9 @@
+[project]
+name = "auto-content-studio"
+version = "1.0.0"
+requires-python = ">=3.11"
+description = "Xưởng video tự động Bật Mí AI & Chọn Ngon – chạy trên GitHub Actions, 0 đồng"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

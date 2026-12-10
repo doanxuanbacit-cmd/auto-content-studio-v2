@@ -1,0 +1,44 @@
+name: 0-cai-dat   # chạy tay: Actions > 0-cai-dat > Run workflow > chọn bước
+on:
+  workflow_dispatch:
+    inputs:
+      buoc:
+        description: "Bước cài đặt"
+        type: choice
+        options: [facebook, google_link, google_luu, telegram, kiem_tra]
+permissions: { contents: read }
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+      META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+      FB_USER_TOKEN: ${{ secrets.FB_USER_TOKEN }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_AUTH_URL_DRIVE: ${{ secrets.GOOGLE_AUTH_URL_DRIVE }}
+      GOOGLE_AUTH_URL_YT_BMA: ${{ secrets.GOOGLE_AUTH_URL_YT_BMA }}
+      GOOGLE_AUTH_URL_YT_CN: ${{ secrets.GOOGLE_AUTH_URL_YT_CN }}
+      GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN_BMA: ${{ secrets.YT_REFRESH_TOKEN_BMA }}
+      YT_REFRESH_TOKEN_CN: ${{ secrets.YT_REFRESH_TOKEN_CN }}
+      DRIVE_ROOT_FOLDER_ID: ${{ secrets.DRIVE_ROOT_FOLDER_ID }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FB_PAGE_ID_VAT: ${{ secrets.FB_PAGE_ID_VAT }}
+      FB_PAGE_TOKEN_VAT: ${{ secrets.FB_PAGE_TOKEN_VAT }}
+      FB_PAGE_ID_BMA: ${{ secrets.FB_PAGE_ID_BMA }}
+      FB_PAGE_TOKEN_BMA: ${{ secrets.FB_PAGE_TOKEN_BMA }}
+      FB_PAGE_ID_CTY: ${{ secrets.FB_PAGE_ID_CTY }}
+      FB_PAGE_TOKEN_CTY: ${{ secrets.FB_PAGE_TOKEN_CTY }}
+      FB_PAGE_ID_CN: ${{ secrets.FB_PAGE_ID_CN }}
+      FB_PAGE_TOKEN_CN: ${{ secrets.FB_PAGE_TOKEN_CN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests pynacl
+      - run: python src/studio/setup_tasks.py ${{ inputs.buoc }}

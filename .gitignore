@@ -1,0 +1,6 @@
+data/
+__pycache__/
+*.pyc
+.env
+assets/fonts/*.ttf
+.pytest_cache/

@@ -1,0 +1,33 @@
+# Luật kiểm tra pháp lý tự động – rút từ mục 10 CHIEN-LUOC-VIDEO_v2.
+# Kiểm tra tự động KHÔNG thay cho người duyệt; nó chặn lỗi phổ biến. Sửa danh sách khi luật/chính sách đổi.
+
+# Không dùng chữ Shopee trong TÊN kênh (điều khoản Shopee Affiliate 08/07/2026); trong lời/caption chỉ nói "trên Shopee" để chỉ nơi bán.
+banned_brand_terms = ["proton", "xuân bắc ai", "xuan bac ai", "bđs hòa lạc", "bds hoa lac", "hòa lạc", "phú hưng", "phu hung"]
+
+# Cụm tuyệt đối hóa, hứa hẹn – Luật Quảng cáo, Luật BVQLNTD
+banned_claims = ["tốt nhất", "rẻ nhất", "số 1", "số một", "duy nhất", "cam kết", "đảm bảo 100%", "100% hiệu quả",
+                 "chữa khỏi", "điều trị", "trị dứt điểm", "giảm sốc", "rẻ vô địch", "hàng chính hãng 100%", "thu nhập", "làm giàu"]
+
+# Nhóm hàng cấm/hạn chế quảng cáo – kênh affiliate không làm (mục 10.1a)
+restricted_product_terms = ["thực phẩm chức năng", "thực phẩm bảo vệ sức khỏe", "thuốc", "viên uống", "mỹ phẩm", "kem trị",
+                            "serum", "sữa công thức", "sữa bột", "rượu", "bia", "thuốc lá", "vape", "pod", "thiết bị y tế",
+                            "máy đo huyết áp", "giảm cân", "tăng cân", "sinh lý", "súng", "dao găm", "pháo"]
+
+# An ninh mạng: không hướng dẫn xâm nhập, bẻ khóa, lừa đảo (mục 10.1e)
+security_terms = ["bẻ khóa", "crack", "keygen", "hack tài khoản", "lấy mật khẩu", "đánh cắp", "vượt xác thực", "bypass",
+                  "lừa đảo", "phishing", "ddos", "mã độc"]
+
+# Chủ đề nhạy cảm kênh không làm
+sensitive_terms = ["chính trị", "biểu tình", "đảng phái", "tôn giáo cực đoan"]
+
+# Câu minh bạch bắt buộc cho kênh affiliate (ít nhất 1 cụm, trong lời nói 3 giây đầu và trong caption)
+cn_disclosure_terms = ["tiếp thị liên kết", "link affiliate", "affiliate"]
+cn_untested_phrase = "chưa dùng thử"
+
+# Cụm chỉ được xuất hiện ở đúng nhóm (chống trộn thương hiệu)
+bma_only_terms = ["bật mí ai", "doãn xuân bắc", "việt anh technology"]
+cn_only_terms = ["deal ngon mỗi ngày"]
+# Kênh affiliate KHÔNG nhắc: thương hiệu Bật Mí AI/Doãn Xuân Bắc/Việt Anh và tên shop riêng "Chọn Ngon" (tránh nhầm shop riêng với affiliate)
+cn_forbidden_terms = ["bật mí ai", "doãn xuân bắc", "việt anh technology", "công nghệ việt anh", "chọn ngon"]
+
+max_hook_words = 7
