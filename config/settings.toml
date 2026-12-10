@@ -44,7 +44,7 @@ source = "csv"                 # "shopee_api" khi có App ID/Secret Shopee Affil
 csv_name = "KHO-LINK.csv"
 keywords = ["micro cài áo", "giá đỡ laptop", "đèn led quay video", "bàn phím không dây", "chuột không dây",
             "ổ cứng di động", "hub usb type c", "tai nghe bluetooth", "sạc dự phòng", "đèn bàn học", "chân máy điện thoại", "balo laptop"]
-min_rating = 4.7
+min_rating = 0.0 # KHO-LINK.csv duyệt tay (không có sao); đặt lại 4.7 khi dùng Shopee Open API
 min_sales = 300
 allowed_shop_types = ["mall", "preferred"]
 per_day_candidates = 15
