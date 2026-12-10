@@ -10,8 +10,8 @@ max_attempts = 3
 # CHỈ dùng Claude. Nguồn chính: scheduled task 03:50 của gói Claude ghi GOI-VIDEO/YYYY-MM-DD.json lên Drive.
 # Dự phòng: Claude API cho phần thiếu. Kiểm tra ID model và giá hiện hành trong Console trước khi đổi.
 primary_json = "GOI-VIDEO/{day}.json"
-models_script = ["claude-sonnet-4-5"]
-models_light = ["claude-haiku-4-5"]
+models_script = ["claude-sonnet-5-5"]
+models_light = ["claude-haiku-5-5"]
 web_search_tool = "web_search_20250305"
 max_searches = 8
 max_output_tokens = 16000
@@ -21,8 +21,8 @@ timeout_seconds = 300
 use_llm_legal_review = false   # luật cứng trong code luôn chạy; bật true sẽ tốn thêm 1 lượt API/kịch bản
 
 [llm.prices]                    # US$ / 1 triệu token [vào, ra] – đối chiếu https://platform.claude.com/docs/en/about-claude/pricing
-"claude-sonnet-4-5" = [3.0, 15.0]
-"claude-haiku-4-5" = [1.0, 5.0]
+"claude-sonnet-5-5" = [3.0, 15.0]
+"claude-haiku-5-5" = [1.0, 5.0]
 default = [3.0, 15.0]
 web_search_per_1k = 10.0
 
@@ -54,14 +54,14 @@ allow_product_images = false   # ảnh của shop: mặc định KHÔNG dùng (m
 name_bar = "DOÃN XUÂN BẮC – Founder Việt Anh Technology"
 logo_text = "BẬT MÍ AI"
 hashtags = "#BậtMíAI #VietAnhTechnology"
-voice = "Hải Đăng"             # tên giọng VieNeu; xem Vieneu().list_preset_voices()
+voice = "Thanh Bình"             # tên giọng VieNeu; xem Vieneu().list_preset_voices()
 accent = ["#2563EB", "#7C3AED", "#059669", "#DC2626", "#D97706"]
 
 [brand.cn]
 label = "TIẾP THỊ LIÊN KẾT"
 logo_text = "DEAL NGON MỖI NGÀY"
 hashtags = "#DealNgonMỗiNgày #SănDeal"
-voice = ""                     # PHẢI khác giọng BMA; để trống = giọng mặc định thứ 2 trong danh sách
+voice = "Trúc Ly"                     # PHẢI khác giọng BMA; để trống = giọng mặc định thứ 2 trong danh sách
 accent = ["#EA580C", "#16A34A", "#0891B2"]
 
 [render]
