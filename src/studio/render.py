@@ -1,6 +1,6 @@
 """Dựng video: TTS từng cảnh -> khung hình template -> FFmpeg ghép -> chuẩn hóa -14 LUFS.
-Dùng FFmpeg + Pillow (miễn phí). Không dùng Remotion trong luồng tự động vì giấy phép Remotion chỉ miễn phí
-cho cá nhân/công ty tối đa 3 người (xem HUONG-DAN)."""
+Dùng FFmpeg + Pillow (miễn phí). Đây là lớp dự phòng cuối của engines.render_any (Remotion → HyperFrames → FFmpeg).
+Remotion miễn phí cho công ty ≤ 3 người – công ty anh Bắc 1 người nên đủ điều kiện (kiểm lại khi tăng nhân sự)."""
 from __future__ import annotations
 import json
 import re

@@ -40,6 +40,8 @@ jobs:
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       SHOPEE_AFF_APP_ID: ${{ secrets.SHOPEE_AFF_APP_ID }}
       SHOPEE_AFF_SECRET: ${{ secrets.SHOPEE_AFF_SECRET }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}          # thiếu thì bỏ lớp B-roll, không lỗi
+      STUDIO_RENDER_ENGINE: ${{ vars.STUDIO_RENDER_ENGINE || 'ffmpeg' }}   # đổi 'remotion' chỉ khi anh Bắc duyệt video mẫu
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,6 +56,24 @@ jobs:
           done
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: vieneu-v3 }
+      - name: Engine dựng (mặc định ffmpeg = đường cũ)
+        id: eng
+        run: echo "engine=${ENGINE_IN:-${STUDIO_RENDER_ENGINE:-ffmpeg}}" >> $GITHUB_OUTPUT
+      - uses: actions/setup-node@v4
+        if: steps.eng.outputs.engine != 'ffmpeg'
+        with: { node-version: "22", cache: npm, cache-dependency-path: remotion/package-lock.json }
+      - name: Cài Remotion + trình duyệt (chỉ khi engine remotion/hyperframes)
+        if: steps.eng.outputs.engine != 'ffmpeg'
+        run: |
+          sudo apt-get install -y -qq libnss3 libatk-bridge2.0-0 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libpango-1.0-0 libcairo2 libasound2t64 || true
+          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - uses: actions/cache@v4
+        if: steps.eng.outputs.engine != 'ffmpeg'
+        with:
+          path: |
+            ~/.cache/xuong-video
+            ~/.cache/huggingface/hub/models--Systran--faster-whisper-small
+          key: xuong-v3-assets
       - name: Chọn lô
         id: b
         run: |

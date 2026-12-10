@@ -42,6 +42,24 @@ def page_for(slot: dict, day: str) -> str:
     return p
 
 
+# Trường GOI-VIDEO v3 (skill xuong-video-tu-dong) – tuỳ chọn, giữ nguyên để renderer v3 dùng; v2 không có thì bỏ qua.
+V3_SCRIPT_KEYS = ("phien_ban", "dang", "giong", "glossary", "bang_mau", "lop_phu", "nhac_cam_xuc", "cai_moc", "cham_diem")
+V3_SCENE_KEYS = ("phu_de", "shots")
+
+V3_RULES = """KHUÔN GOI-VIDEO v3 (thêm vào mỗi kịch bản, ngoài các trường cũ):
+- "dang": tin | huong_dan | giai_thich | review (p1→tin, p2→huong_dan, p34→giai_thich, p5→giai_thich/huong_dan, meo→huong_dan, review/top3→review).
+- Mỗi scene thêm "phu_de" (chữ hiện: dùng chữ số, viết hoa đúng) – còn "voice" viết số bằng chữ, viết tắt tiếng Anh viết thường,
+  tên tiếng Anh giữ chữ gốc, không phiên âm kiểu Việt. "glossary": {"tu_thuong": "IPA"} cho từ dễ đọc lệch.
+- Mỗi scene có "shots": [{"vai_tro","thoi_luong"(1.5-3, CTA 2.5-4),"chu"(≤7 từ),"tu_khoa","tham_so":{},"chuyen_canh","broll_tu_khoa"(tiếng Anh, cụ thể)}].
+  vai_tro ∈ hook_kinetic, teaser_cai_moc, headline_tin, the_so_lieu, bieu_do, so_sanh_chia_doi, quy_trinh_buoc, checklist_pop,
+  man_hinh_thao_tac, code_lenh, so_do_khoi, an_du_doi_thuong, highlight_tu_khoa, canh_bao, dung_sai, broll_chu_lon,
+  san_pham_hero (chỉ CN), thong_so_san_pham (chỉ CN), ban_do_vn, cta_ket. chuyen_canh ∈ cat, whip, zoom_xuyen, phong_to_vat, doi_mau_nen, morph.
+  Không 2 shot liền kề cùng vai_tro; ≥ 5 vai_tro/video. Câu cài "lát nữa có…" ở giây 4–7, trả trước CTA → "cai_moc":{"giay","noi_dung","tra_o_shot":"scene.shot"}.
+- "bang_mau":{"chu_de","nen","be_mat","chu","chu_phu","nhan_noi_dung","nhan_kenh"} theo chủ đề, tương phản chữ/nền ≥ 4,5:1. "nhac_cam_xuc": mô tả ngắn.
+- Bản đồ Việt Nam: has_map true + shot "ban_do_vn" có tham_so.nhan_bat_buoc ["QĐ. Hoàng Sa (Việt Nam)","QĐ. Trường Sa (Việt Nam)"].
+- "cham_diem":{"tong":0-100,"loi_chan":[]} theo thang tự chấm (dưới 75 thì sửa trước khi trả).
+"""
+
 # ---------------- Prompt ----------------
 BMA_PROMPT = """TASK:BMA
 Bạn là biên kịch video ngắn tiếng Việt cho kênh "Bật Mí AI" của Doãn Xuân Bắc (Founder Việt Anh Technology).
@@ -55,6 +73,8 @@ Tránh các từ khóa đã làm trong 30 ngày: {recent}
 SLOTS_JSON:{slots}
 BẢN TIN:
 {news}
+Nhận diện BMA: "bang_mau.nhan_kenh" = "#00D9F5", nền mặc định "#0B1220", "giong":"thanh_binh", "lop_phu":{{"khung_founder":true}}.
+{v3}
 Viết đúng 1 kịch bản cho mỗi slot + thêm 3 kịch bản dự bị (code "DU-BI", pillar p1).
 Trả JSON: {{"scripts":[{{"code":"BMA-01","pillar":"p1","topic":"","keyword":"(2-4 từ, không dấu)","hook_text":"",
 "scenes":[{{"on_screen":"(≤ 12 từ)","voice":"(1-2 câu)"}}],"cta":"","sources":["https://..."],
@@ -72,6 +92,8 @@ Doãn Xuân Bắc, Việt Anh Technology, Chọn Ngon). Bắt buộc:
 - Không "tốt nhất", "rẻ nhất", "số 1", "cam kết", "chính hãng 100%", không nói công dụng y tế.
 - Caption (page, tiktok, desc_shorts) đều có cụm "tiếp thị liên kết".
 Loại: meo (mẹo mua sắm Shopee, 30s, có thể không có sản phẩm), review (1 sản phẩm, 30-45s), top3 (3 sản phẩm, 45-60s).
+Nhận diện Deal Ngon: "bang_mau.nhan_kenh" = "#EE4D2D" (chỉ màu, không logo Shopee), "giong":"truc_ly", "lop_phu":{{"khung_founder":false,"nhan_tiep_thi":true}}.
+{v3}
 SLOTS_JSON:{slots}
 Trả JSON: {{"scripts":[{{"code":"CN-01","pillar":"meo","topic":"","keyword":"","hook_text":"(≤7 từ)",
 "ma_sp":["..."],"scenes":[{{"on_screen":"","voice":""}}],"cta":"","caption_page":"","caption_tiktok":"","title_shorts":"","desc_shorts":"",
@@ -80,7 +102,8 @@ Trả JSON: {{"scripts":[{{"code":"CN-01","pillar":"meo","topic":"","keyword":""
 
 
 def _script_from(d: dict, group: str, template: str, products: list[Product], origin: str) -> Script:
-    scenes = [Scene(on_screen=str(x.get("on_screen", ""))[:120], voice=str(x.get("voice", ""))[:400])
+    scenes = [Scene(on_screen=str(x.get("on_screen", ""))[:120], voice=str(x.get("voice", ""))[:400],
+                    extra={k: v for k, v in x.items() if k in V3_SCENE_KEYS})
               for x in d.get("scenes", []) if x.get("voice")]
     if len(scenes) < 2:
         raise ValueError("Kịch bản quá ít cảnh")
@@ -90,7 +113,8 @@ def _script_from(d: dict, group: str, template: str, products: list[Product], or
                   sources=[u for u in d.get("sources", []) if str(u).startswith("http")], products=products,
                   caption_profile=d.get("caption_profile", ""), caption_page=d.get("caption_page", ""),
                   caption_tiktok=d.get("caption_tiktok", ""), title_shorts=d.get("title_shorts", "")[:95],
-                  desc_shorts=d.get("desc_shorts", ""), has_map=bool(d.get("has_map")), origin=origin)
+                  desc_shorts=d.get("desc_shorts", ""), has_map=bool(d.get("has_map")), origin=origin,
+                  extra={k: d[k] for k in V3_SCRIPT_KEYS if k in d})
 
 
 # ---------------- Bộ viết dự phòng offline (khi Gemini hết hạn mức) ----------------
@@ -248,7 +272,7 @@ def plan_day(cfg, store, llm, day: str, news: list[NewsItem], products: list[Pro
         slots = [{"code": s["code"], "pillar": s["pillar"], "y_nghia": PILLAR_DESC[s["pillar"]]} for s in miss_bma]
         news_txt = "\n".join(f"- {n.title} | {n.summary} | {n.url}" for n in news[:15])
         try:
-            txt = llm.generate(BMA_PROMPT.format(recent=", ".join(sorted(recent)[:80]) or "(chưa có)",
+            txt = llm.generate(BMA_PROMPT.format(v3=V3_RULES, recent=", ".join(sorted(recent)[:80]) or "(chưa có)",
                                                  slots=json.dumps(slots, ensure_ascii=False), news=news_txt),
                                st["llm"]["models_script"], day)
             raw = extract_json(txt).get("scripts", [])
@@ -264,7 +288,7 @@ def plan_day(cfg, store, llm, day: str, news: list[NewsItem], products: list[Pro
     if miss_cn:
         slot_json = [{"code": s["code"], "kind": s["kind"], "products": [p.__dict__ for p in ps]} for s, ps in miss_cn]
         try:
-            txt = llm.generate(CN_PROMPT.format(day=day, slots=json.dumps(slot_json, ensure_ascii=False)),
+            txt = llm.generate(CN_PROMPT.format(v3=V3_RULES, day=day, slots=json.dumps(slot_json, ensure_ascii=False)),
                                st["llm"]["models_script"], day)
             by = {d.get("code"): d for d in extract_json(txt).get("scripts", [])}
             for s, ps in miss_cn:

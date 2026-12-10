@@ -1,2 +1,4 @@
 # Giọng VieNeu (CPU, ONNX). Cài riêng để job nhẹ (collect/publish) không phải tải model.
 vieneu
+onnxruntime==1.23.2   # bản mới hơn lỗi nạp mô hình VieNeu
+faster-whisper>=1.1   # chấm bản đọc + mốc từng chữ (engine remotion/hyperframes)
