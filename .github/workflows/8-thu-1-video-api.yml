@@ -1,0 +1,98 @@
+name: 8-thu-1-video-api   # chạy tay: thử 1 video viết bằng Claude API, gửi video + báo cáo về Telegram. KHÔNG đăng, KHÔNG ghi lịch đăng.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Mã video thử"
+        type: choice
+        options: [BMA-01, BMA-02, BMA-03, BMA-04, BMA-05]
+        default: BMA-01
+permissions: { contents: read }
+concurrency: { group: studio-test-api, cancel-in-progress: false }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      PYTHONPATH: src
+      STUDIO_DRY_RUN: "0"
+      TEST_CODE: ${{ inputs.code }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      DRIVE_ROOT_FOLDER_ID: ${{ secrets.DRIVE_ROOT_FOLDER_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt -r requirements-tts.txt
+      - name: Font Be Vietnam Pro (SIL OFL)
+        run: |
+          mkdir -p assets/fonts
+          for w in Regular Bold; do curl -fsSL -o assets/fonts/BeVietnamPro-$w.ttf https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-$w.ttf; done
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: vieneu-v3 }
+      - name: Thử 1 video qua Claude API
+        run: |
+          cat > /tmp/thu_api.py <<'PY'
+          import os, time, traceback
+          from datetime import datetime
+          from pathlib import Path
+          from studio.config import load_config
+          from studio.pipeline import Studio
+          from studio.collect import collect_news
+          from studio import planner
+          from studio.render import render_script, qa_video
+
+          code = os.environ.get("TEST_CODE", "BMA-01")
+          cfg = load_config()
+          cfg.settings["llm"]["max_calls_per_day"] = 99      # lần thử không ăn vào số lượt của lịch thật
+          st = Studio(cfg)
+          day = st.now().date().isoformat()
+          t0 = time.time()
+          spent0 = st.llm.spent() if hasattr(st.llm, "spent") else 0.0
+          try:
+              if type(st.llm).__name__ != "ClaudeAPI":
+                  raise RuntimeError("Không gọi được Claude API (thiếu ANTHROPIC_API_KEY hoặc đang chạy giả lập)")
+              news = collect_news(cfg, st.llm, day, use_api=True)
+              slot = next(s for s in cfg.settings["schedule"]["bma"] if s["code"] == code)
+              cfg.settings["schedule"]["bma"] = [slot]
+              cfg.settings["schedule"]["cn"] = []
+              scripts = planner.plan_day(cfg, st.store, st.llm, day, news, [], None)
+              if not scripts:
+                  raise RuntimeError("Claude API không trả kịch bản đạt luật")
+              sc = scripts[0]
+              out = Path("/tmp") / f"THU-API_{code}.mp4"
+              info = render_script(cfg, sc, st.tts, out)
+              errs = qa_video(cfg, info)
+              spent = (st.llm.spent() - spent0) if hasattr(st.llm, "spent") else 0.0
+              lines = [
+                  f"🧪 THỬ 1 VIDEO QUA CLAUDE API · {datetime.now():%d/%m %H:%M}",
+                  f"Mã: {sc.code} · nguồn kịch bản: {sc.origin}",
+                  f"Chủ đề: {sc.topic}",
+                  f"Hook: {sc.hook_text}",
+                  f"Pháp lý: {sc.legal.get('verdict')} {'; '.join(sc.legal.get('issues', []))}",
+                  f"QA video: {'ĐẠT' if not errs else 'LỖI: ' + '; '.join(errs)}",
+                  f"Thời lượng: {info.get('duration', 0):.1f}s · LUFS: {info.get('lufs', 'n/a')}",
+                  f"Tin dùng: {len(news)} · Chi phí API lần thử: ~{spent:.3f} US$",
+                  f"Thời gian chạy: {int(time.time() - t0)}s",
+                  "Video này KHÔNG đăng lên kênh nào.",
+              ]
+              if sc.sources:
+                  lines.append("Nguồn: " + " | ".join(sc.sources[:3]))
+              st.tg.send("\n".join(lines))
+              st.tg.send_video(out, f"THỬ API · {sc.code} · {sc.hook_text}")
+              print("\n".join(lines))
+          except Exception as e:
+              traceback.print_exc()
+              st.tg.send(f"⚠️ THỬ 1 VIDEO QUA CLAUDE API: LỖI\n{str(e)[:800]}")
+              raise
+          PY
+          python /tmp/thu_api.py
