@@ -21,6 +21,7 @@ from .log import get_logger
 from .models import NewsItem, Product, Script
 from .publishers import (FacebookPageReels, Result, TikTok, YouTubeShorts, manual_buttons, manual_text)
 from .render import qa_video, render_script
+from .engines import render_any
 from .store import get_store
 from .telegram import Telegram
 from .tts import get_tts
@@ -157,12 +158,16 @@ class Studio:
         try:
             with tempfile.TemporaryDirectory() as td:
                 out = Path(td) / f"{sc.code}.mp4"
-                info = render_script(self.cfg, sc, self.tts, out)
-                errs = qa_video(self.cfg, info)
+                info = render_any(self.cfg, sc, self.tts, out, store=self.store, day=item["day"], ffmpeg_fn=render_script)
+                errs = qa_video(self.cfg, info) + list((info.get("qa_v3") or {}).get("loi") or [])
+                if info.get("fallbacks"):
+                    self.event("warn", "render", f"{sc.code}: rơi xuống engine {info['engine']} "
+                               f"({'; '.join(f['engine'] + ': ' + f['loi'][:120] for f in info['fallbacks'])})", notify=True)
                 if errs:
                     raise RuntimeError("QA: " + "; ".join(errs))
                 ref = self.blobs.put(out, f"VIDEO/{item['day']}/{sc.code}.mp4")
-            item.update(status="ready", video_ref=ref, qa=[], render_info=info, updated_at=self.now().isoformat())
+            item.update(status="ready", video_ref=ref, qa=[], render_info=info, render_engine=info.get("engine", "ffmpeg"),
+                        updated_at=self.now().isoformat())
             self.store.upsert_item(item)
             return True
         except Exception as e:
@@ -205,8 +210,8 @@ class Studio:
                 try:
                     with tempfile.TemporaryDirectory() as td:
                         out = Path(td) / "b.mp4"
-                        info = render_script(self.cfg, sc, self.tts, out)
-                        if errs := qa_video(self.cfg, info):
+                        info = render_any(self.cfg, sc, self.tts, out, store=self.store, day=day, ffmpeg_fn=render_script)
+                        if errs := qa_video(self.cfg, info) + list((info.get("qa_v3") or {}).get("loi") or []):
                             self.event("warn", "backup", f"Dự phòng {group} lỗi QA: {errs}")
                             continue
                         bid = f"{group}-{day}-{i}"

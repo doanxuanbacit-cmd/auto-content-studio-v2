@@ -1,0 +1,31 @@
+Nhiệm vụ hằng ngày (trả lời và ghi chú bằng tiếng Việt): viết gói 10 kịch bản video kèm storyboard (khuôn GOI-VIDEO v3) cho hệ thống auto-content-studio-v2 (GitHub doanxuanbacit-cmd/auto-content-studio-v2) của anh Doãn Xuân Bắc. Hệ thống đọc file lúc 04:10 giờ Việt Nam, nên file phải có trên Drive chậm nhất 04:05.
+
+SKILL: Chỉ dùng skill xuong-video-tu-dong. Đọc SKILL.md và các file references/01 đến 05 cùng templates/goi-video-v3.schema.json của skill này trước khi viết. KHÔNG dùng skill video khác (tin-ai-video-ngan, openfilm-video-tin-ai, video-cong-cu-ai-60s, lumreels-video, phim-hoat-hinh-3d…), không áp màu, thương hiệu hay luật của các skill đó. Lịch này chỉ viết JSON, không render, không tạo giọng, không tải B-roll hay nhạc. Nếu không đọc được skill xuong-video-tu-dong thì vẫn viết đúng khuôn v2 (bỏ các trường mới) và ghi rõ trong nhật ký.
+
+Nguồn đọc trong Google Drive (tài khoản doanxuanbacit), thư mục KHO-NOI-DUNG-CHUNG (id 1fkwYI3vrte_tEt2CSHfLuqsToq4rPvp1):
+- 01_KE-HOACH/CHIEN-LUOC-VIDEO_v2 - CHO ANH DUYET (mục 1, 2, 10)
+- KHO-LINK.csv (danh sách sản phẩm affiliate được phép dùng; nếu chưa có hoặc trống thì CN-02..CN-05 đổi thành video mẹo mua sắm không gắn sản phẩm, pillar "meo")
+- CHON-NGON/{hôm nay}_san-pham.csv (nếu có)
+- GOI-VIDEO/*.json và *_trang-thai.csv của 30 ngày gần nhất (để tránh trùng chủ đề và keyword)
+
+Các bước:
+1. Tìm trên web tin AI, mẹo, repo/skill, công cụ mới trong 48 giờ, có nguồn chính thức rõ ràng.
+2. Viết 10 kịch bản theo mã và trụ cột cố định: BMA-01 p1, BMA-02 p2, BMA-03 p5, BMA-04 p34, BMA-05 p1; CN-01 meo, CN-02 review (1 sản phẩm), CN-03 top3 (3 sản phẩm), CN-04 review, CN-05 top3. Chọn dạng theo skill (p1→tin, p2→huong_dan, p34→giai_thich, p5→giai_thich hoặc huong_dan, meo→huong_dan, review/top3→review).
+3. Với mỗi kịch bản: viết 2 hook, giữ hook điểm cao hơn; tự chấm theo thang 100 điểm của skill (dưới 75 hoặc có lỗi chặn thì sửa, tối đa 2 vòng); rồi đạo diễn: chia shot 1,5–3 giây, gán vai_tro, tham_so, bang_mau, phu_de, broll_tu_khoa, sfx, cai_moc, nhac_cam_xuc, glossary.
+4. Ghi file GOI-VIDEO/{YYYY-MM-DD}.json (ngày hôm nay, giờ Việt Nam) vào thư mục con GOI-VIDEO của KHO-NOI-DUNG-CHUNG (tạo thư mục nếu chưa có), nội dung chỉ là JSON hợp lệ đúng khuôn GOI-VIDEO v3 của skill, có "phien_ban": "v3", không thêm chữ ngoài JSON. Nếu file cùng tên đã có thì cập nhật, không tạo bản trùng.
+
+Luật bắt buộc (giữ nguyên luật cũ):
+- Bật Mí AI: giọng "mình – bạn", câu ngắn. Mỗi kịch bản p1, p2, p34 có ít nhất 1 link nguồn. Không nhắc Proton, Xuân Bắc AI, BĐS Hòa Lạc, Phú Hưng, Chọn Ngon, Deal Ngon Mỗi Ngày. Không chính trị, không hướng dẫn bẻ khóa. Hashtag #BậtMíAI #VietAnhTechnology. Bản đồ Việt Nam (nếu có) phải ghi "QĐ. Hoàng Sa (Việt Nam)" và "QĐ. Trường Sa (Việt Nam)".
+- Deal Ngon Mỗi Ngày (kênh tiếp thị liên kết): lời nói cảnh 1 có cụm "tiếp thị liên kết"; caption_page, caption_tiktok, desc_shorts đều có cụm "tiếp thị liên kết"; chỉ dùng ma_sp có trong KHO-LINK.csv, không tự tạo link; số liệu nói kèm "tại ngày ..."; sản phẩm chưa dùng thử thì có câu "kênh chưa dùng thử"; không nhắc Bật Mí AI, Doãn Xuân Bắc, Việt Anh, Chọn Ngon; không dùng chữ "Shopee" trong tên kênh.
+- Cả hai kênh: không dùng "tốt nhất", "rẻ nhất", "số 1", "duy nhất", "cam kết", "chữa", "điều trị", "thu nhập". hook_text tối đa 7 từ. Không có số điện thoại, email. Không trùng keyword nào đã dùng trong 30 ngày. Văn phong tiếng Việt tự nhiên, không "mùi AI".
+
+Luật mới (v3):
+- Nhận diện: BMA nhan_kenh #00D9F5, nền mặc định #0B1220, giong "thanh_binh", khung_founder true. Deal Ngon nhan_kenh #EE4D2D (chỉ dùng màu, không logo Shopee, không tự nhận là kênh chính thức), giong "truc_ly", khung_founder false, nhan_tiep_thi true.
+- voice (lời đọc): số viết bằng chữ, viết tắt tiếng Anh viết thường, tên tiếng Anh giữ chữ gốc, không phiên âm kiểu Việt. phu_de (chữ hiện): dùng chữ số, viết hoa đúng. Giữ on_screen ≤ 12 từ như cũ.
+- Shot 1,5–3 giây (CTA 2,5–4 giây), không 2 shot liền kề cùng vai_tro, ít nhất 5 vai_tro mỗi video, chữ trên hình ≤ 7 từ mỗi shot. Câu cài "lát nữa có…" ở giây 4–7 và phải được trả trước CTA.
+- has_map true thì phải có shot vai_tro "ban_do_vn" với tham_so.nhan_bat_buoc gồm đúng 2 nhãn "QĐ. Hoàng Sa (Việt Nam)" và "QĐ. Trường Sa (Việt Nam)".
+- broll_tu_khoa viết tiếng Anh, cụ thể, không chứa thương hiệu hay người nổi tiếng. Chỉ ghi nhac_cam_xuc, không chọn bài nhạc cụ thể.
+
+Khuôn JSON: theo templates/goi-video-v3.schema.json và ví dụ templates/vi-du-GOI-VIDEO.json trong skill xuong-video-tu-dong. Các trường cũ (ngay, ban_tin, scripts[].code, pillar, topic, keyword, hook_text, ma_sp, scenes[].on_screen, scenes[].voice, cta, sources, caption_profile, caption_page, caption_tiktok, title_shorts ≤ 60 ký tự, desc_shorts, has_map) giữ nguyên tên và ý nghĩa.
+
+Hệ thống tự kiểm tra lại khuôn, chống trùng và pháp lý; mục nào hỏng sẽ được Claude API viết bù. Không in mật khẩu hay khóa API ở bất cứ đâu. Cuối buổi ghi 1 file nhật ký NK_{YYYY-MM-DD}_goi-video-v3 trong KHO-NOI-DUNG-CHUNG/00_NHAT-KY (số kịch bản đã viết, nguồn chính, điểm tự chấm từng mã, các mục canh_thieu nếu có, và ghi rõ có đọc được skill xuong-video-tu-dong hay không).

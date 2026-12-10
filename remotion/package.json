@@ -1,0 +1,23 @@
+{
+  "name": "xuong-video-remotion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Xưởng video tự động – dựng storyboard GOI-VIDEO v3 bằng Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

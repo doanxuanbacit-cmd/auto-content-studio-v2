@@ -1,0 +1,405 @@
+{
+ "phien_ban": "v3",
+ "ngay": "2026-12-10",
+ "ban_tin": [],
+ "scripts": [
+  {
+   "code": "BMA-03",
+   "pillar": "p5",
+   "dang": "giai_thich",
+   "giong": "thanh_binh",
+   "topic": "Hậu trường xưởng video tự chạy",
+   "keyword": "xuong video tu chay",
+   "hook_text": "Mười video, không ai bấm nút",
+   "glossary": {
+    "github": "ɡˈɪthʌb",
+    "claude": "klˈɔːd"
+   },
+   "scenes": [
+    {
+     "on_screen": "Mười video, không ai bấm nút",
+     "voice": "Mỗi sáng, mười video tự ra lò mà không ai bấm nút.",
+     "phu_de": "Mỗi sáng, 10 video tự ra lò mà không ai bấm nút.",
+     "shots": [
+      {
+       "vai_tro": "hook_kinetic",
+       "thoi_luong": 1.8,
+       "chu": "10 video, 0 lần bấm",
+       "tu_khoa": "10 video",
+       "tham_so": {
+        "kieu": "dap"
+       }
+      },
+      {
+       "vai_tro": "broll_chu_lon",
+       "thoi_luong": 1.6,
+       "chu": "Không ai bấm nút",
+       "tu_khoa": "bấm nút",
+       "chuyen_canh": "whip",
+       "broll_tu_khoa": "robot arm factory assembly line"
+      }
+     ]
+    },
+    {
+     "on_screen": "Cuối video: chỗ hay hỏng nhất",
+     "voice": "Lát nữa có chỗ hay hỏng nhất, mình nói thật.",
+     "phu_de": "Lát nữa có chỗ hay hỏng nhất, mình nói thật.",
+     "shots": [
+      {
+       "vai_tro": "teaser_cai_moc",
+       "thoi_luong": 2.4,
+       "chu": "Cuối video: chỗ hay hỏng",
+       "tu_khoa": "hay hỏng",
+       "chuyen_canh": "phong_to_vat"
+      }
+     ]
+    },
+    {
+     "on_screen": "Giống một bếp ăn công nghiệp",
+     "voice": "Hãy nghĩ nó giống một bếp ăn. Có người lên thực đơn, có người nấu, có người bưng ra.",
+     "phu_de": "Hãy nghĩ nó giống một bếp ăn. Có người lên thực đơn, có người nấu, có người bưng ra.",
+     "shots": [
+      {
+       "vai_tro": "an_du_doi_thuong",
+       "thoi_luong": 2.6,
+       "chu": "Xưởng video = bếp ăn",
+       "tu_khoa": "bếp ăn",
+       "tham_so": {
+        "icon_trai": "Xưởng video",
+        "icon_phai": "Bếp ăn",
+        "dau": "="
+       }
+      },
+      {
+       "vai_tro": "so_do_khoi",
+       "thoi_luong": 2.6,
+       "chu": "Thực đơn → Nấu → Bưng ra",
+       "tu_khoa": "Nấu",
+       "chuyen_canh": "morph",
+       "tham_so": {
+        "nut": [
+         "Claude viết kịch bản",
+         "Máy dựng video",
+         "Tự đăng bài"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "on_screen": "3 giờ 37 sáng",
+     "voice": "Ba giờ ba mươi bảy sáng, Claude viết mười kịch bản và tự chấm điểm.",
+     "phu_de": "3:37 sáng, Claude viết 10 kịch bản và tự chấm điểm.",
+     "shots": [
+      {
+       "vai_tro": "the_so_lieu",
+       "thoi_luong": 2.4,
+       "chu": "Kịch bản viết lúc 3:37",
+       "tu_khoa": "3:37",
+       "tham_so": {
+        "so": "3:37",
+        "don_vi": "",
+        "nhan": "Claude viết 10 kịch bản",
+        "dem_len": false
+       }
+      },
+      {
+       "vai_tro": "code_lenh",
+       "thoi_luong": 2.4,
+       "chu": "Chỉ xuất JSON",
+       "tu_khoa": "JSON",
+       "chuyen_canh": "zoom_xuyen",
+       "tham_so": {
+        "noi_dung": "{\"code\": \"BMA-03\",\n \"hook_text\": \"Mười video...\",\n \"shots\": [ ... ]}",
+        "kieu": "prompt"
+       }
+      }
+     ]
+    },
+    {
+     "on_screen": "Dưới 75 điểm thì viết lại",
+     "voice": "Kịch bản nào dưới bảy mươi lăm điểm thì phải viết lại.",
+     "phu_de": "Kịch bản nào dưới 75 điểm thì phải viết lại.",
+     "shots": [
+      {
+       "vai_tro": "highlight_tu_khoa",
+       "thoi_luong": 2.6,
+       "chu": "Dưới 75 điểm: viết lại",
+       "tu_khoa": "viết lại",
+       "chuyen_canh": "doi_mau_nen",
+       "tham_so": {
+        "kieu": "to_nen"
+       }
+      }
+     ]
+    },
+    {
+     "on_screen": "Chỗ hay hỏng nhất",
+     "voice": "Còn chỗ hay hỏng nhất là giọng đọc. Nên mỗi câu đọc ba lần, máy nghe lại rồi chọn bản rõ nhất.",
+     "phu_de": "Còn chỗ hay hỏng nhất là giọng đọc. Nên mỗi câu đọc 3 lần, máy nghe lại rồi chọn bản rõ nhất.",
+     "shots": [
+      {
+       "vai_tro": "canh_bao",
+       "thoi_luong": 2.2,
+       "chu": "Hay hỏng: giọng đọc",
+       "tu_khoa": "giọng đọc",
+       "chuyen_canh": "whip",
+       "tham_so": {
+        "muc_do": "nhe"
+       }
+      },
+      {
+       "vai_tro": "checklist_pop",
+       "thoi_luong": 2.8,
+       "chu": "Đọc 3 lần, chọn 1",
+       "tu_khoa": "chọn 1",
+       "tham_so": {
+        "muc": [
+         {
+          "chu": "Đọc 3 bản",
+          "dau": "dung"
+         },
+         {
+          "chu": "Máy nghe lại",
+          "dau": "dung"
+         },
+         {
+          "chu": "Giữ bản rõ nhất",
+          "dau": "dung"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "on_screen": "Muốn xem sơ đồ?",
+     "voice": "Bạn muốn xem sơ đồ đầy đủ thì bình luận chữ XƯỞNG nhé.",
+     "phu_de": "Bạn muốn xem sơ đồ đầy đủ thì bình luận chữ XƯỞNG nhé.",
+     "shots": [
+      {
+       "vai_tro": "cta_ket",
+       "thoi_luong": 3.2,
+       "chu": "Muốn xem sơ đồ đầy đủ?",
+       "tu_khoa": "sơ đồ",
+       "chuyen_canh": "zoom_xuyen",
+       "tham_so": {
+        "hanh_dong": "Bình luận XƯỞNG",
+        "tu_khoa_binh_luan": "XƯỞNG"
+       }
+      }
+     ]
+    }
+   ],
+   "cta": "",
+   "sources": [],
+   "caption_page": "Hậu trường xưởng video tự chạy #BậtMíAI #VietAnhTechnology",
+   "caption_tiktok": "",
+   "title_shorts": "Mười video mỗi sáng, không ai bấm nút",
+   "desc_shorts": "",
+   "has_map": false,
+   "bang_mau": {
+    "chu_de": "hậu trường tự động",
+    "nen": "#0B1220",
+    "be_mat": "#16213A",
+    "chu": "#F8FAFC",
+    "chu_phu": "#94A3B8",
+    "nhan_noi_dung": "#FFC53D",
+    "nhan_kenh": "#00D9F5"
+   },
+   "lop_phu": {
+    "phu_de_karaoke": true,
+    "khung_founder": true
+   },
+   "nhac_cam_xuc": "nhẹ, công nghệ",
+   "cai_moc": {
+    "giay": 4,
+    "noi_dung": "chỗ hay hỏng nhất",
+    "tra_o_shot": "6.1"
+   },
+   "cham_diem": {
+    "tong": 83,
+    "loi_chan": []
+   }
+  },
+  {
+   "code": "CN-01",
+   "pillar": "meo",
+   "dang": "huong_dan",
+   "giong": "truc_ly",
+   "topic": "Mẹo soi deal trước khi mua",
+   "keyword": "meo soi deal",
+   "hook_text": "Đừng tin giá gạch ngang",
+   "scenes": [
+    {
+     "on_screen": "Đừng tin giá gạch ngang",
+     "voice": "Mua đồ sale, đừng tin giá gạch ngang. Video có link tiếp thị liên kết.",
+     "phu_de": "Mua đồ sale, đừng tin giá gạch ngang. Video có link tiếp thị liên kết.",
+     "shots": [
+      {
+       "vai_tro": "hook_kinetic",
+       "thoi_luong": 1.8,
+       "chu": "Đừng tin giá gạch ngang",
+       "tu_khoa": "giá gạch ngang",
+       "tham_so": {
+        "kieu": "tach_tu"
+       }
+      },
+      {
+       "vai_tro": "broll_chu_lon",
+       "thoi_luong": 2.2,
+       "chu": "Sale nào cũng thật?",
+       "tu_khoa": "Sale",
+       "chuyen_canh": "whip",
+       "broll_tu_khoa": "online shopping smartphone cart"
+      }
+     ]
+    },
+    {
+     "on_screen": "Mẹo thứ ba ít người làm",
+     "voice": "Lát nữa có mẹo thứ ba, ít người làm nhưng đỡ mất tiền nhất.",
+     "phu_de": "Lát nữa có mẹo thứ 3, ít người làm nhưng đỡ mất tiền nhất.",
+     "shots": [
+      {
+       "vai_tro": "teaser_cai_moc",
+       "thoi_luong": 2.4,
+       "chu": "Mẹo thứ 3 ít người làm",
+       "tu_khoa": "Mẹo thứ 3",
+       "chuyen_canh": "phong_to_vat"
+      }
+     ]
+    },
+    {
+     "on_screen": "So giá sau voucher",
+     "voice": "Một: so giá cuối cùng, sau khi đã trừ voucher và phí vận chuyển.",
+     "phu_de": "1: so giá cuối cùng, sau khi đã trừ voucher và phí vận chuyển.",
+     "shots": [
+      {
+       "vai_tro": "so_sanh_chia_doi",
+       "thoi_luong": 2.8,
+       "chu": "Giá thật = sau voucher",
+       "tu_khoa": "sau voucher",
+       "tham_so": {
+        "trai": {
+         "tieu_de": "Nhìn vào",
+         "y": "Giá gạch ngang"
+        },
+        "phai": {
+         "tieu_de": "So sánh",
+         "y": "Giá sau voucher + phí ship"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "on_screen": "Đọc đánh giá 1 sao trước",
+     "voice": "Hai: đọc đánh giá một đến hai sao trước, vì lỗi thật hay nằm ở đó.",
+     "phu_de": "2: đọc đánh giá 1–2 sao trước, vì lỗi thật hay nằm ở đó.",
+     "shots": [
+      {
+       "vai_tro": "highlight_tu_khoa",
+       "thoi_luong": 2.8,
+       "chu": "Đọc đánh giá 1–2 sao trước",
+       "tu_khoa": "1–2 sao",
+       "chuyen_canh": "morph",
+       "tham_so": {
+        "kieu": "gach_chan"
+       }
+      }
+     ]
+    },
+    {
+     "on_screen": "Xem lịch sử giá",
+     "voice": "Ba: xem lịch sử giá ba mươi ngày. Giá vừa tăng rồi giảm thì chưa phải deal.",
+     "phu_de": "3: xem lịch sử giá 30 ngày. Giá vừa tăng rồi giảm thì chưa phải deal.",
+     "shots": [
+      {
+       "vai_tro": "bieu_do",
+       "thoi_luong": 2.6,
+       "chu": "Lịch sử giá 30 ngày",
+       "tu_khoa": "30 ngày",
+       "chuyen_canh": "zoom_xuyen",
+       "tham_so": {
+        "loai": "cot",
+        "du_lieu": [
+         {
+          "nhan": "Tuần 1",
+          "gia_tri": 200
+         },
+         {
+          "nhan": "Tuần 2",
+          "gia_tri": 260
+         },
+         {
+          "nhan": "Tuần 3 (sale)",
+          "gia_tri": 205
+         }
+        ],
+        "nguon": "ví dụ minh hoạ"
+       }
+      },
+      {
+       "vai_tro": "canh_bao",
+       "thoi_luong": 2.2,
+       "chu": "Tăng rồi giảm: chưa phải deal",
+       "tu_khoa": "chưa phải deal",
+       "chuyen_canh": "doi_mau_nen",
+       "tham_so": {
+        "muc_do": "nhe"
+       }
+      }
+     ]
+    },
+    {
+     "on_screen": "Lưu lại trước đợt sale",
+     "voice": "Lưu lại trước đợt sale tới. Link ở bình luận ghim là link tiếp thị liên kết.",
+     "phu_de": "Lưu lại trước đợt sale tới. Link ở bình luận ghim là link tiếp thị liên kết.",
+     "shots": [
+      {
+       "vai_tro": "cta_ket",
+       "thoi_luong": 3.2,
+       "chu": "Lưu lại trước đợt sale",
+       "tu_khoa": "Lưu lại",
+       "chuyen_canh": "zoom_xuyen",
+       "tham_so": {
+        "hanh_dong": "Lưu video này",
+        "nhan_tiep_thi": true
+       }
+      }
+     ]
+    }
+   ],
+   "cta": "",
+   "caption_page": "3 mẹo soi deal. Video có link tiếp thị liên kết.",
+   "caption_tiktok": "Có link tiếp thị liên kết.",
+   "title_shorts": "3 mẹo soi deal trước khi mua",
+   "desc_shorts": "Video có link tiếp thị liên kết.",
+   "has_map": false,
+   "bang_mau": {
+    "chu_de": "mua sắm",
+    "nen": "#FFF8EE",
+    "be_mat": "#FFFFFF",
+    "chu": "#1F2937",
+    "chu_phu": "#6B7280",
+    "nhan_noi_dung": "#1D4ED8",
+    "nhan_kenh": "#EE4D2D"
+   },
+   "lop_phu": {
+    "phu_de_karaoke": true,
+    "khung_founder": false,
+    "nhan_tiep_thi": true
+   },
+   "nhac_cam_xuc": "vui nhẹ",
+   "cai_moc": {
+    "giay": 4,
+    "noi_dung": "mẹo thứ ba",
+    "tra_o_shot": "5.1"
+   },
+   "cham_diem": {
+    "tong": 81,
+    "loi_chan": []
+   }
+  }
+ ]
+}

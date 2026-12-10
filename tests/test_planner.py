@@ -44,5 +44,6 @@ def test_product_filter(cfg):
                 "A,Micro cài áo,thu am,shopee_aff,https://s.shopee.vn/a,co,199000,4.9,2000,S,mall,0.1,2026-12-10\n"
                 "B,Viên uống đẹp da,suc khoe,shopee_aff,https://s.shopee.vn/b,khong,99000,4.9,9000,S,mall,0.2,2026-12-10\n"
                 "C,Chuột,phu kien,shopee_aff,https://s.shopee.vn/c,khong,99000,4.2,9000,S,mall,0.2,2026-12-10\n")
+    cfg.settings["products"]["min_rating"] = 4.7   # settings.toml đang để 0.0 (KHO-LINK duyệt tay); test kiểm bộ lọc sao khi dùng Open API
     ps = filter_products(parse_product_csv(csv_text), cfg, set())
     assert [p.item_id for p in ps] == ["A"]

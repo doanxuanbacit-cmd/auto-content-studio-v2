@@ -59,6 +59,7 @@ class Script:
     has_map: bool = False
     legal: dict[str, Any] = field(default_factory=dict)
     origin: str = "llm"       # llm | offline | backup
+    extra: dict[str, Any] = field(default_factory=dict)   # trường GOI-VIDEO v3 cấp kịch bản (dang, bang_mau, lop_phu, cai_moc, glossary...)
 
     def all_text(self) -> str:
         parts = [self.topic, self.hook_text, self.cta, self.caption_profile, self.caption_page,
@@ -75,4 +76,8 @@ class Script:
         d = dict(d)
         d["scenes"] = [Scene(**s) for s in d.get("scenes", [])]
         d["products"] = [Product(**p) for p in d.get("products", [])]
-        return Script(**d)
+        known = set(Script.__dataclass_fields__)
+        extra = dict(d.pop("extra", {}) or {})
+        for k in [k for k in d if k not in known]:
+            extra[k] = d.pop(k)
+        return Script(**d, extra=extra)

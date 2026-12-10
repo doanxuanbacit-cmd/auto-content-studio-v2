@@ -1,6 +1,10 @@
-data/
+/data/
 __pycache__/
 *.pyc
 .env
 assets/fonts/*.ttf
 .pytest_cache/
+
+# Remotion
+remotion/node_modules/
+remotion/out/

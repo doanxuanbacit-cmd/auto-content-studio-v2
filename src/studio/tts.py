@@ -67,6 +67,18 @@ class VieNeuTTS:
             log.warning("Không thấy giọng %r, dùng giọng mặc định", voice)
         return self.voices[min(fallback_index, len(self.voices) - 1)]
 
+    def synth_take(self, text: str, out: Path, voice: str = "", temperature: float = 0.5, phoneme_dict: dict | None = None) -> float:
+        """1 bản đọc (v3: đọc N bản rồi Whisper chọn). phoneme_dict = glossary IPA cho từ tiếng Anh dễ đọc lệch."""
+        kw = {"voice": self.resolve_voice(voice), "temperature": temperature}
+        if phoneme_dict:
+            kw["phoneme_dict"] = phoneme_dict
+        try:
+            audio = self.engine.infer(text, **kw)
+        except TypeError:   # bản vieneu cũ không có tham số này
+            audio = self.engine.infer(text, voice=kw["voice"])
+        self.engine.save(audio, str(out))
+        return wav_duration(out)
+
     def synth(self, text: str, out: Path, voice: str = "") -> float:
         audio = self.engine.infer(text, voice=self.resolve_voice(voice))
         self.engine.save(audio, str(out))
