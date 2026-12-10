@@ -1,0 +1,56 @@
+name: 0-ap-dung-patch   # chạy tay: áp file patch trong thư mục patches/ lên nhánh mới và mở Pull Request (KHÔNG gộp vào main)
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Tên file trong thư mục patches/"
+        default: "remotion-v3 (1).patch"
+      branch:
+        description: "Tên nhánh mới"
+        default: "remotion-v3"
+permissions: { contents: write, pull-requests: write }
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GH_ADMIN_TOKEN }}
+      - name: Áp patch lên nhánh mới
+        env:
+          F: ${{ inputs.file }}
+          B: ${{ inputs.branch }}
+        run: |
+          set -e
+          test -f "patches/$F" || { echo "Chưa thấy patches/$F trong repo"; exit 1; }
+          cp "patches/$F" /tmp/p.patch
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git checkout -b "$B"
+          git rm -q "patches/$F"
+          git commit -qm "Bỏ file patch tạm $F"
+          if ! git am --3way /tmp/p.patch; then
+            git am --abort || true
+            git apply --3way /tmp/p.patch
+            git add -A
+            git commit -qm "Áp $F"
+          fi
+          git log --oneline -5
+          git push -u origin "$B"
+      - name: Mở Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+          B: ${{ inputs.branch }}
+        run: |
+          gh pr create --base main --head "$B" \
+            --title "Xưởng video v3: Remotion + HyperFrames + FFmpeg dự phòng" \
+            --body "Áp từ patch do tác nhân Claude làm (bước 2). Mặc định engine vẫn ffmpeg, việc đăng hằng ngày không đổi cho tới khi anh Bắc duyệt và đặt STUDIO_RENDER_ENGINE=remotion." \
+          || echo "Không mở được PR tự động. Mở tay: https://github.com/${{ github.repository }}/compare/main...$B"
+      - name: Dọn file patch khỏi main
+        env: { F: "${{ inputs.file }}" }
+        run: |
+          git checkout -q main
+          if [ -f "patches/$F" ]; then
+            git rm -q "patches/$F" && git commit -qm "Dọn file patch tạm $F" && git push origin main
+          fi
