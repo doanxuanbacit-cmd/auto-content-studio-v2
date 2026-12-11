@@ -12,8 +12,14 @@ Các bước:
    - BMA-01 p1, series "bac_thu_roi" (Bắc thử rồi) hoặc "cau_lenh_so" (Câu lệnh số…).
    - BMA-02 p2, series "repo_60_giay" (Repo 60 giây).
    - BMA-03: thứ 2, thứ 4, thứ 6 là p5, series "hau_truong_nhan_vien_ai" (Hậu trường nhân viên AI); các ngày còn lại là p34, series "giai_thich_kieu_quan_ca_phe" (Giải thích kiểu quán cà phê).
-   - BMA-04 p1, series "cau_lenh_so" (Câu lệnh số…), 30–45 giây, đăng 17:00.
-   - BMA-05 p1, series "bac_thu_roi" (Bắc thử rồi), đăng 21:30 lên trang cá nhân; chủ đề phải khác BMA-01.
+   - BMA-04 p1, series "cau_lenh_so" (Câu lệnh số…), 30–45 giây.
+   - BMA-05 p1, series "bac_thu_roi" (Bắc thử rồi); chủ đề phải khác BMA-01.
+   Lịch đăng (hệ thống tự xếp, chỉ để viết caption cho đúng nơi): mỗi suất lên trang cá nhân Doãn Xuân Bắc trước, Page Bật Mí AI sau 30 phút, kèm TikTok và YouTube Bật Mí AI.
+   - BMA-01: cá nhân 07:00, Page 07:30, TikTok 07:15, YouTube 07:45.
+   - BMA-02: cá nhân 11:45, Page 12:15, TikTok 12:00, YouTube 12:30.
+   - BMA-04: cá nhân 16:45, Page 17:15, TikTok 17:00, YouTube 17:30.
+   - BMA-03: cá nhân 19:30, Page 20:00, TikTok và YouTube 19:30; ngày p5 (thứ 2, 4, 6) lên thêm Page Việt Anh 19:45 với caption_page.
+   - BMA-05: cá nhân 21:30, Page 22:00, TikTok và YouTube 21:30.
    Mỗi kịch bản ghi thêm "series" (mã ở trên) và "tap" (số tập, tăng dần theo các file GOI-VIDEO trước của cùng series). Mở video bằng KẾT QUẢ trước, cách làm sau. Chọn dạng theo skill (p1→tin, p2→huong_dan, p34→giai_thich, p5→giai_thich hoặc huong_dan,).
 3. Với mỗi kịch bản: viết 2 hook, giữ hook điểm cao hơn; tự chấm theo thang 100 điểm của skill (dưới 75 hoặc có lỗi chặn thì sửa, tối đa 2 vòng); rồi đạo diễn: chia shot 1,5–3 giây, gán vai_tro, tham_so, bang_mau, phu_de, broll_tu_khoa, sfx, cai_moc, nhac_cam_xuc, glossary.
 4. Ghi file GOI-VIDEO/{YYYY-MM-DD}.json (ngày hôm nay, giờ Việt Nam) vào thư mục con GOI-VIDEO của KHO-NOI-DUNG-CHUNG (tạo thư mục nếu chưa có), nội dung chỉ là JSON hợp lệ đúng khuôn GOI-VIDEO v3 của skill, có "phien_ban": "v3", không thêm chữ ngoài JSON. Nếu file cùng tên đã có thì cập nhật, không tạo bản trùng.
