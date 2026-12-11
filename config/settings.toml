@@ -28,8 +28,9 @@ web_search_per_1k = 10.0
 
 [publish]
 # private = chạy thử thật: Facebook Reels lưu NHÁP, YouTube để RIÊNG TƯ, không bình luận link.
-# public  = chỉ đổi khi anh Bắc duyệt (biến GitHub STUDIO_VISIBILITY=public sẽ ghi đè).
-visibility = "private"
+# public  = đăng công khai: anh Bắc duyệt "đăng công khai ngay" ngày 11/12/2026.
+# Muốn quay lại nháp: đổi dòng dưới thành "private" (workflow đọc thẳng file này).
+visibility = "public"
 
 [news]
 max_items = 20
@@ -88,17 +89,22 @@ whisper_model = "small"   # faster-whisper, CPU int8
 min_bma = 5
 min_cn = 5
 
-# 3 lô dựng (giờ VN), khớp mục 5 CHIEN-LUOC-VIDEO_v2
+# ---- Chiến lược video v3 (anh Bắc duyệt 11/12/2026) ----
+# Giai đoạn 1 (ngày 1-14): 5 video/ngày = 3 Bật Mí AI + 2 Deal Ngon. Tăng lên 7 rồi 10 chỉ khi qua cửa kiểm tra (mục 9 v3):
+# thêm slot vào [[schedule.*]] và mã vào [batches].
+# 3 lô dựng (giờ VN): lô 1 04:40, lô 2 08:00, lô 3 12:00.
 [batches]
-"1" = ["BMA-01", "BMA-02", "CN-01", "CN-02"]
-"2" = ["BMA-03", "BMA-04", "CN-03", "CN-04"]
-"3" = ["BMA-05", "CN-05"]
+"1" = ["BMA-01", "CN-01"]
+"2" = ["BMA-02", "BMA-03"]
+"3" = ["CN-02"]
 
-# ---- Lịch đăng (mục 4 v2). Kênh đích: xem [channels]. ----
+# ---- Lịch đăng (bảng 5.3 v3). V1, V2 lên Page Bật Mí AI; V3 lên trang cá nhân (Telegram 1 chạm).
+# Page Việt Anh Technology chỉ nhận series "Hậu trường nhân viên AI" (trụ cột p5) 3 buổi/tuần (thứ 2, 4, 6).
+# Page Công ty Công nghệ Việt Anh: tối đa 1 video/tuần, chưa tự đăng (chọn tay).
 [[schedule.bma]]
 code = "BMA-01"
 pillar = "p1"
-fb_profile = "07:00"
+series = ["bac_thu_roi", "cau_lenh_so"]
 page = "fb_page_bma"
 page_time = "07:30"
 tiktok = "07:15"
@@ -107,73 +113,38 @@ youtube = "07:45"
 [[schedule.bma]]
 code = "BMA-02"
 pillar = "p2"
-fb_profile = "11:30"
+series = ["repo_60_giay"]
 page = "fb_page_bma"
-page_time = "12:00"
+page_time = "12:15"
 tiktok = "12:00"
 youtube = "12:30"
 
 [[schedule.bma]]
 code = "BMA-03"
-pillar = "p5"
-fb_profile = "14:30"
-page = "fb_page_vat"
-page_time = "15:00"
-tiktok = "15:00"
-youtube = "15:30"
-
-[[schedule.bma]]
-code = "BMA-04"
 pillar = "p34"
-fb_profile = "18:00"
-page = "fb_page_bma"
-page_time = "18:30"
-tiktok = "18:30"
-youtube = "18:00"
-
-[[schedule.bma]]
-code = "BMA-05"
-pillar = "p1"
+pillar_days = { p5 = [0, 2, 4] }        # 0 = thứ 2. Ngày này BMA-03 là "Hậu trường nhân viên AI"
+series = ["giai_thich_kieu_quan_ca_phe", "hau_truong_nhan_vien_ai"]
 fb_profile = "20:30"
-page = "alt:fb_page_vat|fb_page_bma"   # ngày chẵn | ngày lẻ
-page_time = "21:00"
-tiktok = "21:00"
-youtube = "20:30"
+page_if_pillar = { p5 = "fb_page_vat" }
+page_time = "20:45"
+tiktok = "20:30"
+youtube = "20:00"
 
 [[schedule.cn]]
 code = "CN-01"
-kind = "meo"
-page_time = "08:00"
-tiktok = "08:15"
-youtube = "08:30"
+kind = "review"                          # "Đọc hộ 1.000 đánh giá" / "Đồ nhà dùng thật"
+series = ["doc_ho_1000_danh_gia", "do_nha_dung_that"]
+page_time = "12:00"
+tiktok = "11:45"
+youtube = "12:15"
 
 [[schedule.cn]]
 code = "CN-02"
-kind = "review"
-page_time = "12:15"
-tiktok = "12:30"
-youtube = "12:45"
-
-[[schedule.cn]]
-code = "CN-03"
-kind = "top3"
-page_time = "16:30"
-tiktok = "17:00"
-youtube = "16:00"
-
-[[schedule.cn]]
-code = "CN-04"
-kind = "review"
-page_time = "19:30"
-tiktok = "19:45"
-youtube = "19:00"
-
-[[schedule.cn]]
-code = "CN-05"
-kind = "top3"
-page_time = "21:45"
-tiktok = "22:00"
-youtube = "21:30"
+kind = "top3"                            # "3 món 1 lựa chọn" / "Mẹo mua không hớ"
+series = ["3_mon_1_lua_chon", "meo_mua_khong_ho"]
+page_time = "21:15"
+tiktok = "21:00"
+youtube = "20:45"
 
 # ---- Kênh và cách đăng ----
 # mode: api = đăng bằng API chính thức | inbox = TikTok gửi bản nháp vào hộp thư (creator bấm đăng)

@@ -34,7 +34,19 @@ def assign_templates(codes: list[str], group: str, day: str) -> dict[str, str]:
     return {c: f"{prefix}-T{(i + off) % 3 + 1}" for i, c in enumerate(codes)}
 
 
-def page_for(slot: dict, day: str) -> str:
+def slot_pillar(slot: dict, day: str) -> str:
+    """v3: trụ cột theo thứ trong tuần (pillar_days = {p5 = [0, 2, 4]}), còn lại dùng pillar mặc định."""
+    wd = date.fromisoformat(day).weekday()
+    for pil, days in (slot.get("pillar_days") or {}).items():
+        if wd in days:
+            return pil
+    return slot["pillar"]
+
+
+def page_for(slot: dict, day: str, pillar: str = "") -> str:
+    """Page đích của slot BMA; "" = không lên Page nào (v3: V3 chỉ lên trang cá nhân, trừ ngày Hậu trường)."""
+    if "page" not in slot:
+        return (slot.get("page_if_pillar") or {}).get(pillar or slot_pillar(slot, day), "")
     p = slot["page"]
     if p.startswith("alt:"):
         even, odd = p[4:].split("|")
@@ -43,7 +55,8 @@ def page_for(slot: dict, day: str) -> str:
 
 
 # Trường GOI-VIDEO v3 (skill xuong-video-tu-dong) – tuỳ chọn, giữ nguyên để renderer v3 dùng; v2 không có thì bỏ qua.
-V3_SCRIPT_KEYS = ("phien_ban", "dang", "giong", "glossary", "bang_mau", "lop_phu", "nhac_cam_xuc", "cai_moc", "cham_diem")
+V3_SCRIPT_KEYS = ("phien_ban", "dang", "giong", "glossary", "bang_mau", "lop_phu", "nhac_cam_xuc", "cai_moc", "cham_diem",
+                  "series", "tap")
 V3_SCENE_KEYS = ("phu_de", "shots")
 
 V3_RULES = """KHUÔN GOI-VIDEO v3 (thêm vào mỗi kịch bản, ngoài các trường cũ):
@@ -58,6 +71,11 @@ V3_RULES = """KHUÔN GOI-VIDEO v3 (thêm vào mỗi kịch bản, ngoài các tr
 - "bang_mau":{"chu_de","nen","be_mat","chu","chu_phu","nhan_noi_dung","nhan_kenh"} theo chủ đề, tương phản chữ/nền ≥ 4,5:1. "nhac_cam_xuc": mô tả ngắn.
 - Bản đồ Việt Nam: has_map true + shot "ban_do_vn" có tham_so.nhan_bat_buoc ["QĐ. Hoàng Sa (Việt Nam)","QĐ. Trường Sa (Việt Nam)"].
 - "cham_diem":{"tong":0-100,"loi_chan":[]} theo thang tự chấm (dưới 75 thì sửa trước khi trả).
+- Chiến lược v3: "series" lấy 1 mã trong danh sách series của slot, "tap" là số tập (số nguyên). Mở video bằng KẾT QUẢ trước,
+  cách làm sau. Series: bac_thu_roi (Bắc thử rồi), cau_lenh_so (Câu lệnh số…), repo_60_giay (Repo 60 giây),
+  giai_thich_kieu_quan_ca_phe (Giải thích kiểu quán cà phê), hau_truong_nhan_vien_ai (Hậu trường nhân viên AI),
+  doc_ho_1000_danh_gia (Đọc hộ 1.000 đánh giá), 3_mon_1_lua_chon (3 món 1 lựa chọn), do_nha_dung_that (Đồ nhà dùng thật),
+  meo_mua_khong_ho (Mẹo mua không hớ).
 """
 
 # ---------------- Prompt ----------------
@@ -219,7 +237,8 @@ def plan_day(cfg, store, llm, day: str, news: list[NewsItem], products: list[Pro
     st = cfg.settings
     rules = cfg.rules
     recent = _recent_keywords(store, day, st["general"]["dedupe_days"])
-    bma_sched, cn_sched = st["schedule"]["bma"], st["schedule"]["cn"]
+    bma_sched = [{**s, "pillar": slot_pillar(s, day)} for s in st["schedule"]["bma"]]
+    cn_sched = st["schedule"]["cn"]
     tpl = {**assign_templates([s["code"] for s in bma_sched], "bma", day),
            **assign_templates([s["code"] for s in cn_sched], "cn", day)}
     prod_by_id = {p.item_id: p for p in products}
@@ -269,7 +288,8 @@ def plan_day(cfg, store, llm, day: str, news: list[NewsItem], products: list[Pro
     # (2) Claude API cho slot còn thiếu
     miss_bma = [s for s in bma_sched if s["code"] not in chosen]
     if miss_bma:
-        slots = [{"code": s["code"], "pillar": s["pillar"], "y_nghia": PILLAR_DESC[s["pillar"]]} for s in miss_bma]
+        slots = [{"code": s["code"], "pillar": s["pillar"], "y_nghia": PILLAR_DESC[s["pillar"]],
+                  "series": s.get("series", [])} for s in miss_bma]
         news_txt = "\n".join(f"- {n.title} | {n.summary} | {n.url}" for n in news[:15])
         try:
             txt = llm.generate(BMA_PROMPT.format(v3=V3_RULES, recent=", ".join(sorted(recent)[:80]) or "(chưa có)",
@@ -286,7 +306,8 @@ def plan_day(cfg, store, llm, day: str, news: list[NewsItem], products: list[Pro
             store.log_event("warn", "plan", "Claude API (BMA) không dùng được", {"err": str(e)[:300]})
     miss_cn = [(s, ps) for s, ps in cn_slots if s["code"] not in chosen]
     if miss_cn:
-        slot_json = [{"code": s["code"], "kind": s["kind"], "products": [p.__dict__ for p in ps]} for s, ps in miss_cn]
+        slot_json = [{"code": s["code"], "kind": s["kind"], "series": s.get("series", []),
+                      "products": [p.__dict__ for p in ps]} for s, ps in miss_cn]
         try:
             txt = llm.generate(CN_PROMPT.format(v3=V3_RULES, day=day, slots=json.dumps(slot_json, ensure_ascii=False)),
                                st["llm"]["models_script"], day)
@@ -318,7 +339,7 @@ def plan_day(cfg, store, llm, day: str, news: list[NewsItem], products: list[Pro
 
 
 def build_posts(cfg, sc: Script, item_id: str, day: str) -> list[dict]:
-    """Sinh các lượt đăng theo bảng giờ v2: trang cá nhân trước Page; mỗi video 1 Page."""
+    """Sinh các lượt đăng theo bảng 5.3 chiến lược v3: trang cá nhân trước Page; mỗi video tối đa 1 Page."""
     tz = cfg.tz
     def at(hhmm: str) -> str:
         h, m = map(int, hhmm.split(":"))
@@ -333,8 +354,11 @@ def build_posts(cfg, sc: Script, item_id: str, day: str) -> list[dict]:
                       "caption": caption, "remote_id": "", "error": ""})
     if sc.group == "bma":
         slot = next(s for s in cfg.settings["schedule"]["bma"] if s["code"] == sc.code)
-        add("fb_profile", slot["fb_profile"], sc.caption_profile or sc.caption_page)
-        add(page_for(slot, day), slot["page_time"], sc.caption_page)
+        if slot.get("fb_profile"):
+            add("fb_profile", slot["fb_profile"], sc.caption_profile or sc.caption_page)
+        page = page_for(slot, day, sc.pillar)
+        if page:
+            add(page, slot["page_time"], sc.caption_page)
         add("tiktok_bma", slot["tiktok"], sc.caption_tiktok)
         add("youtube_bma", slot["youtube"], sc.desc_shorts)
     else:

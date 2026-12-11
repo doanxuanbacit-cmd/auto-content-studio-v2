@@ -17,7 +17,7 @@ def test_schedule_valid(cfg, studio):
     scripts = planner.plan_day(cfg, studio.store, FakeLLM(), day, [], [])
     posts = [p for s in scripts for p in planner.build_posts(cfg, s, f"{day}:{s.code}", day)]
     assert planner.validate_schedule(cfg, posts) == []
-    assert len(scripts) == 10
+    assert len(scripts) == 5
 
 
 def test_dedupe_skips_recent_keyword(cfg, studio):
@@ -30,7 +30,7 @@ def test_dedupe_skips_recent_keyword(cfg, studio):
 def test_llm_down_uses_offline(cfg, studio):
     news = [NewsItem(f"Tin {i}", f"https://ex.com/{i}", "ex.com", summary="Tóm tắt") for i in range(6)]
     scripts = planner.plan_day(cfg, studio.store, FakeLLM(fail=True), "2026-12-11", news, [])
-    assert len(scripts) == 10 and all(s.origin == "offline" for s in scripts)
+    assert len(scripts) == 5 and all(s.origin == "offline" for s in scripts)
 
 
 def test_shopee_signature():

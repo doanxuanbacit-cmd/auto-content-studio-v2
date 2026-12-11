@@ -14,16 +14,17 @@ def test_full_day_simulation(studio):
     studio.blobs.put_text(_csv(), "KHO-LINK.csv")
     from studio.simulate import simulate_day
     out = simulate_day(studio, "2026-12-11")
-    assert out["plan"] == 10
+    assert out["plan"] == 5          # chiến lược v3 giai đoạn 1: 3 BMA + 2 CN
     ready = sum(r["done"] for k, r in out.items() if k.startswith("render_"))
-    assert ready == 10, out
+    assert ready == 5, out
     pub = out["publish"]
-    # BMA: 5 x (profile manual + page + tiktok manual + youtube); CN: 5 x (page + tiktok manual + youtube)
-    assert pub["published"] == 5 * 2 + 5 * 2, pub
-    assert pub["manual"] == 5 * 2 + 5, pub
+    # 11/12/2026 là thứ 6 (ngày Hậu trường): BMA-01, BMA-02 = Page Bật Mí AI + YouTube (+ TikTok tay);
+    # BMA-03 = Page Việt Anh Technology + YouTube (+ trang cá nhân, TikTok tay); CN: 2 x (Page + YouTube, TikTok tay)
+    assert pub["published"] == 2 * 2 + 2 + 2 * 2, pub
+    assert pub["manual"] == 3 + 1 + 2, pub
     assert pub.get("missed", 0) == 0 and pub.get("failed", 0) == 0
     # chống trùng: đã ghi sổ published
-    assert len(studio.store.recent_published("2026-12-01")) == 10
+    assert len(studio.store.recent_published("2026-12-01")) == 5
     # kho dự phòng đã được bổ sung
     assert len(studio.store.list_backups("bma")) >= 5 and len(studio.store.list_backups("cn")) >= 5
 
@@ -43,7 +44,7 @@ def test_backup_replaces_failed_render(studio, monkeypatch):
         return real(cfg, sc, tts, out)
     monkeypatch.setattr(pl, "render_script", flaky)
     res = studio.render(day, "1")
-    assert res["done"] == 4 and res["replaced"] == 1
+    assert res["done"] == 2 and res["replaced"] == 1   # lô 1 v3: BMA-01, CN-01
     assert studio.store.get_item(f"{day}:BMA-01")["script"]["origin"] == "backup"
 
 
@@ -54,3 +55,4 @@ def test_late_post_is_missed(studio):
     late = datetime.fromisoformat(day).replace(hour=23, tzinfo=studio.cfg.tz)
     res = studio.publish(now=late)
     assert res["missed"] > 0
+

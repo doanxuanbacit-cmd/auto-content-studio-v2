@@ -378,7 +378,8 @@ class Studio:
         st = {}
         for it in items:
             st[it["status"]] = st.get(it["status"], 0) + 1
-        lines.append(f"Video hôm nay: {len(items)}/10 · " + ", ".join(f"{k}: {v}" for k, v in sorted(st.items())))
+        per_day = sum(len(v) for v in self.cfg.settings["schedule"].values())
+        lines.append(f"Video hôm nay: {len(items)}/{per_day} · " + ", ".join(f"{k}: {v}" for k, v in sorted(st.items())))
         posts = [p for p in self.store.posts_by_status(["pending", "retry", "published", "manual_sent", "inbox_sent",
                                                         "done", "failed", "missed", "skipped"]) if p.get("day") == day]
         ps = {}

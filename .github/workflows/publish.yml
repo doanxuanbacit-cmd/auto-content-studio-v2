@@ -23,7 +23,6 @@ jobs:
       YT_REFRESH_TOKEN_BMA: ${{ secrets.YT_REFRESH_TOKEN_BMA }}
       YT_REFRESH_TOKEN_CN: ${{ secrets.YT_REFRESH_TOKEN_CN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      STUDIO_VISIBILITY: ${{ vars.STUDIO_VISIBILITY || 'private' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       FB_PAGE_ID_BMA: ${{ secrets.FB_PAGE_ID_BMA }}
