@@ -166,7 +166,7 @@ class Studio:
                 if errs:
                     raise RuntimeError("QA: " + "; ".join(errs))
                 ref = self.blobs.put(out, f"VIDEO/{item['day']}/{sc.code}.mp4")
-            item.update(status="ready", video_ref=ref, qa=[], render_info=info, render_engine=info.get("engine", "ffmpeg"),
+            item.update(status="ready", video_ref=ref, qa=[], render_info=info,   # engine nằm trong render_info["engine"]; bảng studio_items không có cột render_engine
                         updated_at=self.now().isoformat())
             self.store.upsert_item(item)
             return True

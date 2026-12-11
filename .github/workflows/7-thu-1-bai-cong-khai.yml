@@ -89,8 +89,12 @@ jobs:
           cfg.settings["batches"] = {"1": [code]}
           item_id = f"{day}:{code}"
           it = st.store.get_item(item_id)
-          if not it or it["status"] not in ("ready", "published"):
+          if not it:
               st.plan(day)
+          it = st.store.get_item(item_id) or {}
+          if it.get("status") == "render_fail":
+              it["status"] = "planned"; st.store.upsert_item(it)
+          if it.get("status") not in ("ready", "published"):
               print("render:", st.render(day, "1"))
           print("publish:", st.publish())
           it = st.store.get_item(item_id) or {}

@@ -1,1 +1,1 @@
-11/12/2026 11:50 – anh Bắc yêu cầu thử 1 bài công khai
+11/12/2026 12:00 – chạy lại sau khi sửa lỗi cột render_engine
