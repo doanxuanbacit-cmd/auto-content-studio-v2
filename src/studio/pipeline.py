@@ -70,7 +70,7 @@ class Studio:
             w.writerow([p.item_id, p.name, p.rating, p.sales, p.price, p.shop_name, p.shop_type, p.commission_rate, p.checked_at, p.link])
         self.blobs.put_text(buf.getvalue(), f"CHON-NGON/{day}_san-pham.csv")
         self.event("info", "collect", f"{len(news)} tin, {len(products)} sản phẩm đạt tiêu chí")
-        if len(products) < 3:
+        if self.cfg.settings["schedule"].get("cn") and len(products) < 3:   # chỉ cảnh báo khi Deal Ngon đang chạy
             self.event("warn", "collect", "Ít hơn 3 sản phẩm đạt tiêu chí: Deal Ngon Mỗi Ngày sẽ chuyển sang video mẹo. "
                                           "Cập nhật KHO-LINK.csv hoặc bật Shopee Affiliate Open API.", notify=True)
         return {"news": len(news), "products": len(products)}

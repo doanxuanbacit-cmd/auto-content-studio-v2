@@ -238,7 +238,7 @@ def plan_day(cfg, store, llm, day: str, news: list[NewsItem], products: list[Pro
     rules = cfg.rules
     recent = _recent_keywords(store, day, st["general"]["dedupe_days"])
     bma_sched = [{**s, "pillar": slot_pillar(s, day)} for s in st["schedule"]["bma"]]
-    cn_sched = st["schedule"]["cn"]
+    cn_sched = st["schedule"].get("cn", [])   # v3.1: Deal Ngon tạm dừng -> không có suất CN
     tpl = {**assign_templates([s["code"] for s in bma_sched], "bma", day),
            **assign_templates([s["code"] for s in cn_sched], "cn", day)}
     prod_by_id = {p.item_id: p for p in products}

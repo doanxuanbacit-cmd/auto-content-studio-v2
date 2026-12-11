@@ -1,4 +1,4 @@
-"""Chiến lược video v3 (duyệt 11/12/2026): 3 BMA + 2 CN/ngày, phân vai kênh, giờ đăng bảng 5.3."""
+"""Chiến lược video v3.1 (anh Bắc chốt 11/12/2026): 5 BMA/ngày giờ vàng, Deal Ngon tạm dừng."""
 from studio.config import load_config
 from studio.models import Scene, Script
 from studio.planner import build_posts, page_for, slot_pillar, validate_schedule
@@ -13,17 +13,19 @@ def _posts(cfg, day):
     out = []
     for s in cfg.settings["schedule"]["bma"]:
         out += build_posts(cfg, _sc(s["code"], "bma", slot_pillar(s, day)), f"{day}:{s['code']}", day)
-    for s in cfg.settings["schedule"]["cn"]:
+    for s in cfg.settings["schedule"].get("cn", []):
         out += build_posts(cfg, _sc(s["code"], "cn", s["kind"]), f"{day}:{s['code']}", day)
     return out
 
 
 def test_so_video_va_lo():
     st = load_config(dry_run=True).settings
-    assert [s["code"] for s in st["schedule"]["bma"]] == ["BMA-01", "BMA-02", "BMA-03"]
-    assert [s["code"] for s in st["schedule"]["cn"]] == ["CN-01", "CN-02"]
+    assert [s["code"] for s in st["schedule"]["bma"]] == ["BMA-01", "BMA-02", "BMA-04", "BMA-03", "BMA-05"]
+    assert "cn" not in st["schedule"] and [s["code"] for s in st["tam_dung"]["cn"]] == ["CN-01", "CN-02"]
     codes = sorted(c for b in st["batches"].values() for c in b)
-    assert codes == ["BMA-01", "BMA-02", "BMA-03", "CN-01", "CN-02"]
+    assert codes == ["BMA-01", "BMA-02", "BMA-03", "BMA-04", "BMA-05"]
+    assert all(st["channels"][c]["enabled"] is False for c in ("fb_page_cn", "tiktok_cn", "youtube_cn"))
+    assert st["backup"]["min_cn"] == 0
     assert st["publish"]["visibility"] == "public"
 
 
@@ -44,14 +46,18 @@ def test_phan_vai_kenh_va_gio_dang():
         ch = {(p["item_id"].split(":")[1], p["channel"]): p["due_at"][11:16] for p in posts}
         assert ch[("BMA-01", "fb_page_bma")] == "07:30" and ("BMA-01", "fb_profile") not in ch
         assert ch[("BMA-02", "tiktok_bma")] == "12:00"
-        assert ch[("BMA-03", "fb_profile")] == "20:30"
-        assert ("BMA-03", "fb_page_bma") not in ch
-        assert ch[("CN-01", "fb_page_cn")] == "12:00" and ch[("CN-02", "youtube_cn")] == "20:45"
+        assert ch[("BMA-04", "fb_page_bma")] == "17:15" and ch[("BMA-04", "tiktok_bma")] == "17:00"
+        assert ch[("BMA-03", "fb_profile")] == "19:30"
+        assert ch[("BMA-05", "fb_profile")] == "21:30" and ch[("BMA-05", "youtube_bma")] == "21:30"
+        assert ("BMA-03", "fb_page_bma") not in ch and ("BMA-05", "fb_page_bma") not in ch
+        assert sum(1 for _, c in ch if c == "tiktok_bma") == 5
+        assert not any(c.endswith("_cn") for _, c in ch)
         assert not any(c == "fb_page_cty" for _, c in ch)
         assert (("BMA-03", "fb_page_vat") in ch) == (day == "2026-12-14")
 
 
-def test_goi_0337_cu_van_dung_duoc(studio):
+def test_goi_0337_cu_van_dung_duoc(studio_cn):
+    studio = studio_cn
     """Lịch 03:37 cũ còn viết CN-01 dạng mẹo (không sản phẩm): vẫn nhận, không gọi API."""
     import json
     from test_primary_json import _csv, _doc
@@ -67,3 +73,10 @@ def test_goi_0337_cu_van_dung_duoc(studio):
     items = {i["code"]: i for i in studio.plan(day)}
     assert items["CN-01"]["script"]["origin"] == "claude-chat"
     assert items["CN-01"]["script"]["pillar"] == "meo"
+
+
+def test_tam_dung_cn_khong_ra_video_deal_ngon(studio):
+    day = "2026-12-12"
+    studio.collect(day)
+    items = studio.plan(day)
+    assert sorted(i["code"] for i in items) == ["BMA-01", "BMA-02", "BMA-03", "BMA-04", "BMA-05"]

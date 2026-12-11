@@ -87,19 +87,22 @@ whisper_model = "small"   # faster-whisper, CPU int8
 
 [backup]
 min_bma = 5
-min_cn = 5
+min_cn = 0                       # Deal Ngon tạm dừng (v3.1); mở lại thì đặt 5
 
-# ---- Chiến lược video v3 (anh Bắc duyệt 11/12/2026) ----
-# Giai đoạn 1 (ngày 1-14): 5 video/ngày = 3 Bật Mí AI + 2 Deal Ngon. Tăng lên 7 rồi 10 chỉ khi qua cửa kiểm tra (mục 9 v3):
-# thêm slot vào [[schedule.*]] và mã vào [batches].
-# 3 lô dựng (giờ VN): lô 1 04:40, lô 2 08:00, lô 3 12:00.
+# ---- Chiến lược video v3.1 (anh Bắc chốt 11/12/2026 13:17) ----
+# Tạm dừng kênh Deal Ngon Mỗi Ngày (giữ shop, tài khoản Affiliate, Page/TikTok/YouTube Deal Ngon; chỉ ngừng đăng).
+# 2 suất của Deal Ngon chuyển sang Bật Mí AI và kênh cá nhân: 5 video Bật Mí AI/ngày, đăng theo giờ vàng.
+# Mở lại Deal Ngon: chép 2 khối [[tam_dung.cn]] cuối phần này thành [[schedule.cn]], thêm CN-01/CN-02 vào [batches],
+# bật lại 3 kênh *_cn và đặt [backup] min_cn = 5.
+# 3 lô dựng (giờ VN): lô 1 04:40, lô 2 08:07, lô 3 12:07.
 [batches]
-"1" = ["BMA-01", "CN-01"]
-"2" = ["BMA-02", "BMA-03"]
-"3" = ["CN-02"]
+"1" = ["BMA-01", "BMA-02"]
+"2" = ["BMA-04", "BMA-03"]
+"3" = ["BMA-05"]
 
-# ---- Lịch đăng (bảng 5.3 v3). V1, V2 lên Page Bật Mí AI; V3 lên trang cá nhân (Telegram 1 chạm).
-# Page Việt Anh Technology chỉ nhận series "Hậu trường nhân viên AI" (trụ cột p5) 3 buổi/tuần (thứ 2, 4, 6).
+# ---- Lịch đăng v3.1 (giờ vàng VN: sáng 7-8h, trưa 12h, chiều tan tầm 17h, tối 19h30-21h30).
+# Page Bật Mí AI nhận V1, V2, V4; trang cá nhân nhận V3, V5 (Telegram 1 chạm). Mỗi video chỉ lên 1 nơi trên Facebook.
+# Page Việt Anh Technology chỉ nhận series "Hậu trường nhân viên AI" (trụ cột p5) thứ 2, 4, 6.
 # Page Công ty Công nghệ Việt Anh: tối đa 1 video/tuần, chưa tự đăng (chọn tay).
 [[schedule.bma]]
 code = "BMA-01"
@@ -120,17 +123,35 @@ tiktok = "12:00"
 youtube = "12:30"
 
 [[schedule.bma]]
+code = "BMA-04"                          # suất mới (trước là CN-01)
+pillar = "p1"
+series = ["cau_lenh_so"]
+page = "fb_page_bma"
+page_time = "17:15"
+tiktok = "17:00"
+youtube = "17:30"
+
+[[schedule.bma]]
 code = "BMA-03"
 pillar = "p34"
 pillar_days = { p5 = [0, 2, 4] }        # 0 = thứ 2. Ngày này BMA-03 là "Hậu trường nhân viên AI"
 series = ["giai_thich_kieu_quan_ca_phe", "hau_truong_nhan_vien_ai"]
-fb_profile = "20:30"
+fb_profile = "19:30"
 page_if_pillar = { p5 = "fb_page_vat" }
-page_time = "20:45"
-tiktok = "20:30"
-youtube = "20:00"
+page_time = "19:45"
+tiktok = "19:30"
+youtube = "19:30"
 
-[[schedule.cn]]
+[[schedule.bma]]
+code = "BMA-05"                          # suất mới (trước là CN-02)
+pillar = "p1"
+series = ["bac_thu_roi"]
+fb_profile = "21:30"
+tiktok = "21:30"
+youtube = "21:30"
+
+# ---- Deal Ngon Mỗi Ngày: TẠM DỪNG từ 12/12/2026 (giữ cấu hình để mở lại) ----
+[[tam_dung.cn]]
 code = "CN-01"
 kind = "review"                          # "Đọc hộ 1.000 đánh giá" / "Đồ nhà dùng thật"
 series = ["doc_ho_1000_danh_gia", "do_nha_dung_that"]
@@ -138,7 +159,7 @@ page_time = "12:00"
 tiktok = "11:45"
 youtube = "12:15"
 
-[[schedule.cn]]
+[[tam_dung.cn]]
 code = "CN-02"
 kind = "top3"                            # "3 món 1 lựa chọn" / "Mẹo mua không hớ"
 series = ["3_mon_1_lua_chon", "meo_mua_khong_ho"]
@@ -167,6 +188,7 @@ token_env = "FB_PAGE_TOKEN_VAT"
 
 [channels.fb_page_cn]
 mode = "api"
+enabled = false            # Deal Ngon tạm dừng từ 12/12/2026 (v3.1)
 label = "Page Deal Ngon Mỗi Ngày"
 page_id_env = "FB_PAGE_ID_CN"
 token_env = "FB_PAGE_TOKEN_CN"
@@ -184,6 +206,7 @@ token_key = "tiktok_bma"
 
 [channels.tiktok_cn]
 mode = "manual"
+enabled = false            # Deal Ngon tạm dừng từ 12/12/2026 (v3.1)
 label = "TikTok Deal Ngon Mỗi Ngày"
 token_key = "tiktok_cn"
 
@@ -194,6 +217,7 @@ refresh_env = "YT_REFRESH_TOKEN_BMA"
 
 [channels.youtube_cn]
 mode = "api"
+enabled = false            # Deal Ngon tạm dừng từ 12/12/2026 (v3.1)
 label = "YouTube Deal Ngon Mỗi Ngày (@dealngonmoingay84)"
 refresh_env = "YT_REFRESH_TOKEN_CN"
 
