@@ -1,5 +1,5 @@
 """Dòng lệnh: python -m studio <bước> [--dry-run] [--date YYYY-MM-DD] [--batch N]
-Bước: collect | plan | render | publish | metrics | report | backup | simulate"""
+Bước: collect | plan | render | publish | metrics | report | backup | simulate | tu-cuu"""
 from __future__ import annotations
 import argparse
 import json
@@ -14,10 +14,11 @@ log = get_logger("cli")
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="studio")
-    ap.add_argument("stage", choices=["collect", "plan", "render", "publish", "metrics", "report", "backup", "simulate"])
+    ap.add_argument("stage", choices=["collect", "plan", "render", "publish", "metrics", "report", "backup", "simulate", "tu-cuu"])
     ap.add_argument("--dry-run", action="store_true", help="Không gọi API thật, không đăng thật")
     ap.add_argument("--date", help="Ngày nội dung (mặc định: hôm nay giờ VN; collect/plan sau 18h dùng ngày mai)")
     ap.add_argument("--batch", default="1")
+    ap.add_argument("--force", action="store_true", help="tu-cuu: chạy bù ngay mọi bước còn thiếu, không chờ giờ")
     ap.add_argument("--kind", default="morning", choices=["morning", "evening"])
     a = ap.parse_args(argv)
     if a.dry_run:
@@ -40,6 +41,9 @@ def main(argv: list[str] | None = None) -> int:
             out = st.metrics()
         elif a.stage == "report":
             out = st.report(a.kind)
+        elif a.stage == "tu-cuu":
+            from .tu_cuu import tu_cuu
+            out = tu_cuu(st, force=a.force)
         elif a.stage == "backup":
             out = st.refill_backups(day)
         else:

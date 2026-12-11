@@ -1,0 +1,118 @@
+name: 5-tu-cuu   # canh gác: 04:25–14:55 VN mỗi 30 phút; thiếu kế hoạch/video thì tự chạy bù + báo Telegram. Bấm tay = "Cứu hôm nay".
+on:
+  schedule:
+    - cron: "23,53 21-23 * * *"
+    - cron: "23,53 0-7 * * *"
+  workflow_dispatch:
+    inputs:
+      chay_ngay: { type: boolean, default: true, description: "Cứu hôm nay: chạy bù NGAY mọi bước còn thiếu (kế hoạch + dựng 3 lô)" }
+concurrency: { group: studio-render, cancel-in-progress: false }
+jobs:
+  tu-cuu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      STUDIO_DRY_RUN: ${{ vars.STUDIO_DRY_RUN || '0' }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      DRIVE_ROOT_FOLDER_ID: ${{ secrets.DRIVE_ROOT_FOLDER_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN_BMA: ${{ secrets.YT_REFRESH_TOKEN_BMA }}
+      YT_REFRESH_TOKEN_CN: ${{ secrets.YT_REFRESH_TOKEN_CN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      STUDIO_VISIBILITY: ${{ vars.STUDIO_VISIBILITY || 'private' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FB_PAGE_ID_BMA: ${{ secrets.FB_PAGE_ID_BMA }}
+      FB_PAGE_TOKEN_BMA: ${{ secrets.FB_PAGE_TOKEN_BMA }}
+      FB_PAGE_ID_VAT: ${{ secrets.FB_PAGE_ID_VAT }}
+      FB_PAGE_TOKEN_VAT: ${{ secrets.FB_PAGE_TOKEN_VAT }}
+      FB_PAGE_ID_CN: ${{ secrets.FB_PAGE_ID_CN }}
+      FB_PAGE_TOKEN_CN: ${{ secrets.FB_PAGE_TOKEN_CN }}
+      FB_PAGE_ID_CTY: ${{ secrets.FB_PAGE_ID_CTY }}
+      FB_PAGE_TOKEN_CTY: ${{ secrets.FB_PAGE_TOKEN_CTY }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      SHOPEE_AFF_APP_ID: ${{ secrets.SHOPEE_AFF_APP_ID }}
+      SHOPEE_AFF_SECRET: ${{ secrets.SHOPEE_AFF_SECRET }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}          # thiếu thì bỏ lớp B-roll, không lỗi
+      STUDIO_RENDER_ENGINE: ${{ vars.STUDIO_RENDER_ENGINE || 'ffmpeg' }}   # đổi 'remotion' chỉ khi anh Bắc duyệt video mẫu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt -r requirements-tts.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Font Be Vietnam Pro (SIL OFL)
+        run: |
+          mkdir -p assets/fonts
+          for w in Regular Bold; do
+            curl -fsSL -o assets/fonts/BeVietnamPro-$w.ttf https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-$w.ttf
+          done
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: vieneu-v3 }
+      - name: Engine dựng (mặc định ffmpeg = đường cũ)
+        id: eng
+        run: echo "engine=${ENGINE_IN:-${STUDIO_RENDER_ENGINE:-ffmpeg}}" >> $GITHUB_OUTPUT
+      - uses: actions/setup-node@v4
+        if: steps.eng.outputs.engine != 'ffmpeg'
+        with: { node-version: "22", cache: npm, cache-dependency-path: remotion/package-lock.json }
+      - name: Cài Remotion + trình duyệt (chỉ khi engine remotion/hyperframes)
+        if: steps.eng.outputs.engine != 'ffmpeg'
+        run: |
+          sudo apt-get install -y -qq libnss3 libatk-bridge2.0-0 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libpango-1.0-0 libcairo2 libasound2t64 || true
+          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - uses: actions/cache@v4
+        if: steps.eng.outputs.engine != 'ffmpeg'
+        with:
+          path: |
+            ~/.cache/xuong-video
+            ~/.cache/huggingface/hub/models--Systran--faster-whisper-small
+          key: xuong-v3-assets
+      - name: Tự cứu
+        run: python -m studio tu-cuu ${{ inputs.chay_ngay == true && '--force' || '' }}
+        env: { PYTHONPATH: src }
+  dang-bai:
+    needs: tu-cuu
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency: { group: studio-publish, cancel-in-progress: false }
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      STUDIO_FORCE_DUE: ${{ inputs.force_due == true && '1' || '0' }}
+      STUDIO_DRY_RUN: ${{ inputs.dry_run == true && '1' || vars.STUDIO_DRY_RUN || '0' }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      DRIVE_ROOT_FOLDER_ID: ${{ secrets.DRIVE_ROOT_FOLDER_ID }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN_BMA: ${{ secrets.YT_REFRESH_TOKEN_BMA }}
+      YT_REFRESH_TOKEN_CN: ${{ secrets.YT_REFRESH_TOKEN_CN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      STUDIO_VISIBILITY: ${{ vars.STUDIO_VISIBILITY || 'private' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FB_PAGE_ID_BMA: ${{ secrets.FB_PAGE_ID_BMA }}
+      FB_PAGE_TOKEN_BMA: ${{ secrets.FB_PAGE_TOKEN_BMA }}
+      FB_PAGE_ID_VAT: ${{ secrets.FB_PAGE_ID_VAT }}
+      FB_PAGE_TOKEN_VAT: ${{ secrets.FB_PAGE_TOKEN_VAT }}
+      FB_PAGE_ID_CN: ${{ secrets.FB_PAGE_ID_CN }}
+      FB_PAGE_TOKEN_CN: ${{ secrets.FB_PAGE_TOKEN_CN }}
+      FB_PAGE_ID_CTY: ${{ secrets.FB_PAGE_ID_CTY }}
+      FB_PAGE_TOKEN_CTY: ${{ secrets.FB_PAGE_TOKEN_CTY }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      SHOPEE_AFF_APP_ID: ${{ secrets.SHOPEE_AFF_APP_ID }}
+      SHOPEE_AFF_SECRET: ${{ secrets.SHOPEE_AFF_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python -m studio publish
+        env: { PYTHONPATH: src }

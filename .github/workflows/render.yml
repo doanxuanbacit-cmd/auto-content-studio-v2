@@ -2,8 +2,8 @@ name: 2-dung-video   # lô 1 04:40, lô 2 08:00, lô 3 12:00 (giờ VN)
 on:
   schedule:
     - cron: "40 21 * * *"
-    - cron: "0 1 * * *"
-    - cron: "0 5 * * *"
+    - cron: "7 1 * * *"
+    - cron: "7 5 * * *"
   workflow_dispatch:
     inputs:
       dry_run: { type: boolean, default: true }
@@ -79,8 +79,8 @@ jobs:
         run: |
           case "${{ github.event.schedule }}" in
             "40 21 * * *") echo "batch=1" >> $GITHUB_OUTPUT ;;
-            "0 1 * * *")   echo "batch=2" >> $GITHUB_OUTPUT ;;
-            "0 5 * * *")   echo "batch=3" >> $GITHUB_OUTPUT ;;
+            "7 1 * * *")   echo "batch=2" >> $GITHUB_OUTPUT ;;
+            "7 5 * * *")   echo "batch=3" >> $GITHUB_OUTPUT ;;
             *)             echo "batch=${{ inputs.batch }}" >> $GITHUB_OUTPUT ;;
           esac
       - run: python -m studio render --batch ${{ steps.b.outputs.batch }}
