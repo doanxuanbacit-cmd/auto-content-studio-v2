@@ -247,7 +247,10 @@ def plan_day(cfg, store, llm, day: str, news: list[NewsItem], products: list[Pro
 
     def try_make(d: dict, slot: dict, group: str, origin: str) -> Script | None:
         try:
-            d = {**d, "code": slot["code"], "pillar": slot.get("pillar") or slot.get("kind")}
+            pil = slot.get("pillar") or slot.get("kind")
+            if group == "cn" and origin == "claude-chat" and d.get("pillar") in ("meo", "review", "top3"):
+                pil = d["pillar"]          # gói 03:37 tự chọn dạng theo KHO-LINK: giữ dạng của gói nếu đủ sản phẩm
+            d = {**d, "code": slot["code"], "pillar": pil}
             ps: list[Product] = []
             if group == "cn":
                 ids = d.get("ma_sp") or []
