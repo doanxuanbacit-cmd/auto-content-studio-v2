@@ -19,6 +19,7 @@ Các bước:
 4. Ghi file GOI-VIDEO/{YYYY-MM-DD}.json (ngày hôm nay, giờ Việt Nam) vào thư mục con GOI-VIDEO của KHO-NOI-DUNG-CHUNG (tạo thư mục nếu chưa có), nội dung chỉ là JSON hợp lệ đúng khuôn GOI-VIDEO v3 của skill, có "phien_ban": "v3", không thêm chữ ngoài JSON. Nếu file cùng tên đã có thì cập nhật, không tạo bản trùng.
 
 Luật bắt buộc (giữ nguyên luật cũ):
+- Mỗi video lên cả trang cá nhân Doãn Xuân Bắc và Page Bật Mí AI: caption_profile viết ngôi thứ nhất của Bắc, caption_page viết cho Page; hai caption PHẢI khác nhau về câu chữ (không chép lại).
 - Bật Mí AI: giọng "mình – bạn", câu ngắn. Mỗi kịch bản p1, p2, p34 có ít nhất 1 link nguồn. Không nhắc Proton, Xuân Bắc AI, BĐS Hòa Lạc, Phú Hưng, Chọn Ngon, Deal Ngon Mỗi Ngày. Không chính trị, không hướng dẫn bẻ khóa. Hashtag #BậtMíAI #VietAnhTechnology. Bản đồ Việt Nam (nếu có) phải ghi "QĐ. Hoàng Sa (Việt Nam)" và "QĐ. Trường Sa (Việt Nam)".
 - Không dùng "tốt nhất", "rẻ nhất", "số 1", "duy nhất", "cam kết", "chữa", "điều trị", "thu nhập". hook_text tối đa 7 từ. Không có số điện thoại, email. Không trùng keyword nào đã dùng trong 30 ngày. Văn phong tiếng Việt tự nhiên, không "mùi AI".
 

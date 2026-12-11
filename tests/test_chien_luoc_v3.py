@@ -1,7 +1,8 @@
-"""Chiến lược video v3.1 (anh Bắc chốt 11/12/2026): 5 BMA/ngày giờ vàng, Deal Ngon tạm dừng."""
+"""Chiến lược video v3.1 (anh Bắc chốt 11/12/2026): 5 BMA/ngày giờ vàng, Page Bật Mí AI và trang cá nhân
+mỗi nơi đủ 5 video (trang cá nhân trước, Page sau 30 phút, caption khác nhau), Deal Ngon tạm dừng."""
 from studio.config import load_config
 from studio.models import Scene, Script
-from studio.planner import build_posts, page_for, slot_pillar, validate_schedule
+from studio.planner import build_posts, distinct_fb_captions, page_for, slot_pillar, validate_schedule
 
 
 def _sc(code, group, pillar):
@@ -34,26 +35,38 @@ def test_hau_truong_chi_thu_2_4_6_len_page_viet_anh():
     slot = next(s for s in cfg.settings["schedule"]["bma"] if s["code"] == "BMA-03")
     assert slot_pillar(slot, "2026-12-14") == "p5"          # thứ 2
     assert slot_pillar(slot, "2026-12-15") == "p34"         # thứ 3
-    assert page_for(slot, "2026-12-14") == "fb_page_vat"
-    assert page_for(slot, "2026-12-15") == ""
+    assert page_for(slot, "2026-12-14") == page_for(slot, "2026-12-15") == "fb_page_bma"
+    assert slot["page_extra_if_pillar"] == {"p5": "fb_page_vat"}
 
 
 def test_phan_vai_kenh_va_gio_dang():
     cfg = load_config(dry_run=True)
+    gio = {"BMA-01": ("07:00", "07:30", "07:15", "07:45"), "BMA-02": ("11:45", "12:15", "12:00", "12:30"),
+           "BMA-04": ("16:45", "17:15", "17:00", "17:30"), "BMA-03": ("19:30", "20:00", "19:30", "19:30"),
+           "BMA-05": ("21:30", "22:00", "21:30", "21:30")}
     for day in ("2026-12-14", "2026-12-15"):
         posts = _posts(cfg, day)
         assert validate_schedule(cfg, posts) == []
         ch = {(p["item_id"].split(":")[1], p["channel"]): p["due_at"][11:16] for p in posts}
-        assert ch[("BMA-01", "fb_page_bma")] == "07:30" and ("BMA-01", "fb_profile") not in ch
-        assert ch[("BMA-02", "tiktok_bma")] == "12:00"
-        assert ch[("BMA-04", "fb_page_bma")] == "17:15" and ch[("BMA-04", "tiktok_bma")] == "17:00"
-        assert ch[("BMA-03", "fb_profile")] == "19:30"
-        assert ch[("BMA-05", "fb_profile")] == "21:30" and ch[("BMA-05", "youtube_bma")] == "21:30"
-        assert ("BMA-03", "fb_page_bma") not in ch and ("BMA-05", "fb_page_bma") not in ch
-        assert sum(1 for _, c in ch if c == "tiktok_bma") == 5
+        for code, (prof, page, tt, yt) in gio.items():
+            assert ch[(code, "fb_profile")] == prof and ch[(code, "fb_page_bma")] == page
+            assert ch[(code, "tiktok_bma")] == tt and ch[(code, "youtube_bma")] == yt
+            assert page > prof                                   # trang cá nhân trước Page
+        for c in ("fb_profile", "fb_page_bma", "tiktok_bma", "youtube_bma"):
+            assert sum(1 for _, x in ch if x == c) == 5
         assert not any(c.endswith("_cn") for _, c in ch)
         assert not any(c == "fb_page_cty" for _, c in ch)
         assert (("BMA-03", "fb_page_vat") in ch) == (day == "2026-12-14")
+
+
+def test_caption_trang_ca_nhan_khac_page():
+    sc = _sc("BMA-01", "bma", "p1")
+    sc.caption_page = sc.caption_profile = "Mẹo viết báo cáo nhanh"
+    distinct_fb_captions(sc)
+    assert sc.caption_profile != sc.caption_page and sc.caption_page == "Mẹo viết báo cáo nhanh"
+    sc2 = _sc("BMA-02", "bma", "p2")
+    distinct_fb_captions(sc2)
+    assert sc2.caption_profile and sc2.caption_page and sc2.caption_profile != sc2.caption_page
 
 
 def test_goi_0337_cu_van_dung_duoc(studio_cn):

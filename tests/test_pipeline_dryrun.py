@@ -18,10 +18,10 @@ def test_full_day_simulation(studio):
     ready = sum(r["done"] for k, r in out.items() if k.startswith("render_"))
     assert ready == 5, out
     pub = out["publish"]
-    # 11/12/2026 là thứ 6 (ngày Hậu trường): BMA-01, BMA-02, BMA-04 = Page Bật Mí AI + YouTube (+ TikTok tay);
-    # BMA-03 = Page Việt Anh Technology + YouTube (+ trang cá nhân, TikTok tay); BMA-05 = YouTube (+ trang cá nhân, TikTok tay)
-    assert pub["published"] == 3 * 2 + 2 + 1, pub
-    assert pub["manual"] == 5 + 2, pub
+    # 11/12/2026 là thứ 6 (ngày Hậu trường): cả 5 video lên Page Bật Mí AI + YouTube (tự đăng),
+    # BMA-03 thêm Page Việt Anh Technology; trang cá nhân + TikTok gửi Telegram (tay) cho cả 5 video
+    assert pub["published"] == 5 * 2 + 1, pub
+    assert pub["manual"] == 5 + 5, pub
     assert pub.get("missed", 0) == 0 and pub.get("failed", 0) == 0
     # chống trùng: đã ghi sổ published
     assert len(studio.store.recent_published("2026-12-01")) == 5

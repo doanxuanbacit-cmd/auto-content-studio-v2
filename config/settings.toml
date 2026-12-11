@@ -100,14 +100,16 @@ min_cn = 0                       # Deal Ngon tạm dừng (v3.1); mở lại th�
 "2" = ["BMA-04", "BMA-03"]
 "3" = ["BMA-05"]
 
-# ---- Lịch đăng v3.1 (giờ vàng VN: sáng 7-8h, trưa 12h, chiều tan tầm 17h, tối 19h30-21h30).
-# Page Bật Mí AI nhận V1, V2, V4; trang cá nhân nhận V3, V5 (Telegram 1 chạm). Mỗi video chỉ lên 1 nơi trên Facebook.
-# Page Việt Anh Technology chỉ nhận series "Hậu trường nhân viên AI" (trụ cột p5) thứ 2, 4, 6.
+# ---- Lịch đăng v3.1 (giờ vàng VN: sáng 7h, trưa 12h, tan tầm 17h, tối 19h30-22h).
+# Anh Bắc chốt 11/12/2026: Page Bật Mí AI VÀ trang cá nhân đều nhận đủ 5 video/ngày.
+# Cùng một video: trang cá nhân đăng trước, Page đăng sau 30 phút, caption khác nhau (caption_profile ≠ caption_page).
+# Page Việt Anh Technology nhận thêm series "Hậu trường nhân viên AI" (trụ cột p5) thứ 2, 4, 6 lúc 19:45.
 # Page Công ty Công nghệ Việt Anh: tối đa 1 video/tuần, chưa tự đăng (chọn tay).
 [[schedule.bma]]
 code = "BMA-01"
 pillar = "p1"
 series = ["bac_thu_roi", "cau_lenh_so"]
+fb_profile = "07:00"
 page = "fb_page_bma"
 page_time = "07:30"
 tiktok = "07:15"
@@ -117,6 +119,7 @@ youtube = "07:45"
 code = "BMA-02"
 pillar = "p2"
 series = ["repo_60_giay"]
+fb_profile = "11:45"
 page = "fb_page_bma"
 page_time = "12:15"
 tiktok = "12:00"
@@ -126,6 +129,7 @@ youtube = "12:30"
 code = "BMA-04"                          # suất mới (trước là CN-01)
 pillar = "p1"
 series = ["cau_lenh_so"]
+fb_profile = "16:45"
 page = "fb_page_bma"
 page_time = "17:15"
 tiktok = "17:00"
@@ -137,8 +141,10 @@ pillar = "p34"
 pillar_days = { p5 = [0, 2, 4] }        # 0 = thứ 2. Ngày này BMA-03 là "Hậu trường nhân viên AI"
 series = ["giai_thich_kieu_quan_ca_phe", "hau_truong_nhan_vien_ai"]
 fb_profile = "19:30"
-page_if_pillar = { p5 = "fb_page_vat" }
-page_time = "19:45"
+page = "fb_page_bma"
+page_time = "20:00"
+page_extra_if_pillar = { p5 = "fb_page_vat" }
+page_extra_time = "19:45"
 tiktok = "19:30"
 youtube = "19:30"
 
@@ -147,6 +153,8 @@ code = "BMA-05"                          # suất mới (trước là CN-02)
 pillar = "p1"
 series = ["bac_thu_roi"]
 fb_profile = "21:30"
+page = "fb_page_bma"
+page_time = "22:00"
 tiktok = "21:30"
 youtube = "21:30"
 

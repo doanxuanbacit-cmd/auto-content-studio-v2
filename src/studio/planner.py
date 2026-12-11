@@ -96,7 +96,7 @@ Nhận diện BMA: "bang_mau.nhan_kenh" = "#00D9F5", nền mặc định "#0B122
 Viết đúng 1 kịch bản cho mỗi slot + thêm 3 kịch bản dự bị (code "DU-BI", pillar p1).
 Trả JSON: {{"scripts":[{{"code":"BMA-01","pillar":"p1","topic":"","keyword":"(2-4 từ, không dấu)","hook_text":"",
 "scenes":[{{"on_screen":"(≤ 12 từ)","voice":"(1-2 câu)"}}],"cta":"","sources":["https://..."],
-"caption_profile":"(giọng cá nhân của Bắc)","caption_page":"","caption_tiktok":"","title_shorts":"(≤ 60 ký tự)",
+"caption_profile":"(giọng cá nhân của Bắc, ngôi thứ nhất, KHÁC caption_page)","caption_page":"","caption_tiktok":"","title_shorts":"(≤ 60 ký tự)",
 "desc_shorts":"","has_map":false}}]}}
 """
 
@@ -213,8 +213,25 @@ def attach_cn_links(s: Script) -> None:
             s.desc_shorts += "\n" + "\n".join(lines)
 
 
+def _norm(t: str) -> str:
+    return re.sub(r"\W+", " ", (t or "").lower()).strip()
+
+
+def distinct_fb_captions(s: Script) -> None:
+    """v3.1: cùng video lên cả trang cá nhân và Page -> 2 caption phải khác nhau (tránh Facebook coi là trùng)."""
+    if s.group != "bma":
+        return
+    if not s.caption_page:
+        s.caption_page = s.hook_text or s.topic
+    if not s.caption_profile or _norm(s.caption_profile) == _norm(s.caption_page):
+        s.caption_profile = f"Mình vừa thử: {s.topic or s.hook_text}. Ghi lại để anh em dùng được ngay."
+    if _norm(s.caption_profile) == _norm(s.caption_page):
+        s.caption_profile += " Ai cần mình gửi thêm cách làm chi tiết."
+
+
 def finalize_captions(s: Script, cfg) -> None:
     b = cfg.settings["brand"][s.group]
+    distinct_fb_captions(s)
     for attr in ("caption_profile", "caption_page", "caption_tiktok", "desc_shorts"):
         v = getattr(s, attr)
         if s.group == "cn" and attr == "caption_profile":
@@ -362,6 +379,9 @@ def build_posts(cfg, sc: Script, item_id: str, day: str) -> list[dict]:
         page = page_for(slot, day, sc.pillar)
         if page:
             add(page, slot["page_time"], sc.caption_page)
+        extra = (slot.get("page_extra_if_pillar") or {}).get(sc.pillar or slot_pillar(slot, day), "")
+        if extra and extra != page:
+            add(extra, slot.get("page_extra_time", slot["page_time"]), sc.caption_page)
         add("tiktok_bma", slot["tiktok"], sc.caption_tiktok)
         add("youtube_bma", slot["youtube"], sc.desc_shorts)
     else:
