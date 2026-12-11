@@ -24,11 +24,12 @@ jobs:
           B: ${{ inputs.branch }}
         run: |
           set -e
-          test -f "patches/$F" || { echo "Chưa thấy patches/$F trong repo"; exit 1; }
-          cp "patches/$F" /tmp/p.patch
+          # Nhận file ở patches/ hoặc ở thư mục gốc (khi tải lên bằng "Add files via upload")
+          if [ -f "patches/$F" ]; then P="patches/$F"; elif [ -f "$F" ]; then P="$F"; else echo "Chưa thấy $F trong patches/ hay thư mục gốc"; exit 1; fi
+          cp "$P" /tmp/p.patch
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
           git checkout -b "$B"
-          git rm -q "patches/$F"
+          git rm -q "$P"
           git commit -qm "Bỏ file patch tạm $F"
           if ! git am --3way /tmp/p.patch; then
             git am --abort || true
@@ -44,13 +45,13 @@ jobs:
           B: ${{ inputs.branch }}
         run: |
           gh pr create --base main --head "$B" \
-            --title "Xưởng video v3: Remotion + HyperFrames + FFmpeg dự phòng" \
-            --body "Áp từ patch do tác nhân Claude làm (bước 2). Mặc định engine vẫn ffmpeg, việc đăng hằng ngày không đổi cho tới khi anh Bắc duyệt và đặt STUDIO_RENDER_ENGINE=remotion." \
+            --title "Áp bản vá $F" \
+            --body "Áp từ file $F (patch do tác nhân Claude làm). Chưa gộp vào main cho tới khi anh Bắc duyệt." \
           || echo "Không mở được PR tự động. Mở tay: https://github.com/${{ github.repository }}/compare/main...$B"
       - name: Dọn file patch khỏi main
         env: { F: "${{ inputs.file }}" }
         run: |
           git checkout -q main
-          if [ -f "patches/$F" ]; then
-            git rm -q "patches/$F" && git commit -qm "Dọn file patch tạm $F" && git push origin main
-          fi
+          for P in "patches/$F" "$F"; do
+            if [ -f "$P" ]; then git rm -q "$P" && git commit -qm "Dọn file patch tạm $F" && git push origin main; fi
+          done
