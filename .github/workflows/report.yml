@@ -1,11 +1,11 @@
-name: 4-so-lieu-va-bao-cao   # 07:00 và 20:00 VN
+name: 4-so-lieu-va-bao-cao   # 07:00 và 20:00 VN – do 6-nhip-tim gọi đúng giờ (lịch GitHub trễ nhiều giờ nên đã bỏ)
+run-name: bao-cao-${{ inputs.kind || 'tay' }}-${{ inputs.ngay || 'hom-nay' }}
 on:
-  schedule:
-    - cron: "0 0 * * *"
-    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       dry_run: { type: boolean, default: true, description: "Chạy thử, không đăng thật" }
+      kind: { type: choice, options: ["morning", "evening"], default: "morning", description: "Báo cáo sáng / tối" }
+      ngay: { type: string, default: "", description: "Nhãn ngày (nhịp tim tự điền)" }
 jobs:
   report:
     runs-on: ubuntu-latest
@@ -43,5 +43,5 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m studio metrics
         env: { PYTHONPATH: src }
-      - run: python -m studio report --kind ${{ github.event.schedule == '0 0 * * *' && 'morning' || 'evening' }}
+      - run: python -m studio report --kind ${{ inputs.kind || 'morning' }}
         env: { PYTHONPATH: src }

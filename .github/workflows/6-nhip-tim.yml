@@ -1,0 +1,59 @@
+name: 6-nhip-tim   # Nhạc trưởng: lịch hẹn giờ của GitHub trễ/bỏ nhiều giờ, nên job này chạy liên tục và tự gọi đúng giờ VN
+run-name: nhip-tim
+# Mỗi 5 phút (giờ VN):
+#  - 3-dang-bai: 10 phút/lần, cả ngày (đăng lượt tới giờ, xử lý nút Telegram)
+#  - 5-tu-cuu (không ép): 30 phút/lần từ 04:25 đến 22:00 – thiếu kế hoạch/video thì tự làm bù, không làm lại việc đã xong
+#  - 4-so-lieu-va-bao-cao: 07:00 (sáng) và 20:00 (tối), mỗi loại đúng 1 lần/ngày
+# Chạy ~5h40' rồi tự gọi lượt kế tiếp (GITHUB_TOKEN được phép gọi workflow_dispatch). Lịch cron chỉ là dự phòng khi chuỗi đứt.
+# Kho công khai -> phút chạy GitHub Actions miễn phí.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/6-nhip-tim.yml", ".github/kich-hoat/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "5 */2 * * *"
+permissions: { actions: write, contents: read }
+concurrency: { group: nhip-tim, cancel-in-progress: false }
+jobs:
+  tim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Nhịp tim
+        shell: bash
+        run: |
+          set -u
+          R="$GITHUB_REPOSITORY"
+          others=$(gh api "repos/$R/actions/workflows/6-nhip-tim.yml/runs?status=in_progress&per_page=20" \
+                   --jq "[.workflow_runs[] | select(.id != ${GITHUB_RUN_ID})] | length" || echo 0)
+          if [ "${others:-0}" -gt 0 ]; then echo "Đã có nhịp tim khác đang chạy -> thoát."; exit 0; fi
+
+          goi() { echo "$(date '+%F %H:%M') gọi $*"; gh workflow run "$@" || echo "  lỗi gọi $1 (thử lại lượt sau)"; }
+          da_bao_cao() {  # $1 = run-name cần tìm
+            gh api "repos/$R/actions/workflows/report.yml/runs?per_page=30" \
+              --jq "[.workflow_runs[] | select(.display_title == \"$1\" and .conclusion != \"failure\")] | length" 2>/dev/null || echo 1
+          }
+
+          start=$(date +%s); last_pub=0; last_cuu=0
+          while [ $(( $(date +%s) - start )) -lt $(( 340 * 60 )) ]; do
+            now=$(date +%s); hm=$((10#$(date +%H%M))); d=$(date +%F)
+            if [ $(( now - last_pub )) -ge 600 ]; then
+              goi publish.yml -f dry_run=false; last_pub=$now
+            fi
+            if [ $hm -ge 425 ] && [ $hm -le 2200 ] && [ $(( now - last_cuu )) -ge 1800 ]; then
+              goi 5-tu-cuu.yml -f chay_ngay=false; last_cuu=$now
+            fi
+            if [ $hm -ge 700 ] && [ $hm -lt 2000 ] && [ "$(da_bao_cao "bao-cao-morning-$d")" = "0" ]; then
+              goi report.yml -f dry_run=false -f kind=morning -f ngay="$d"
+            fi
+            if [ $hm -ge 2000 ] && [ "$(da_bao_cao "bao-cao-evening-$d")" = "0" ]; then
+              goi report.yml -f dry_run=false -f kind=evening -f ngay="$d"
+            fi
+            sleep 300
+          done
+          goi 6-nhip-tim.yml

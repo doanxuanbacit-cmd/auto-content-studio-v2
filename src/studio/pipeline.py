@@ -394,23 +394,42 @@ class Studio:
             reasons = it["script"].get("legal", {}).get("issues") or it.get("qa") or []
             lines.append(f"❌ {it['code']}: {'; '.join(reasons)[:200]}")
         since = (now - timedelta(hours=24)).astimezone(timezone.utc).isoformat()
-        agg: dict[str, dict] = {}
+        # Mỗi lần đo là ảnh chụp số liệu trọn đời của bài -> chỉ lấy lần đo mới nhất của từng bài rồi mới cộng các bài.
+        latest: dict[str, dict] = {}
         for m in self.store.metrics_since(since):
+            k0 = str(m.get("post_id"))
+            if k0 not in latest or str(m.get("ts", "")) >= str(latest[k0].get("ts", "")):
+                latest[k0] = m
+        agg: dict[str, dict] = {}
+        cnt: dict[str, dict] = {}
+        for m in latest.values():
             a = agg.setdefault(m["channel"], {})
+            c = cnt.setdefault(m["channel"], {})
             for k, v in (m.get("values") or {}).items():
                 try:
                     a[k] = a.get(k, 0) + float(v)
+                    c[k] = c.get(k, 0) + 1
                 except (TypeError, ValueError):
                     pass
         if agg:
-            lines.append("📊 Số liệu 24h (API):")
+            lines.append("📊 Số liệu (API, các bài 2 ngày gần nhất):")
             for ch, vals in agg.items():
-                top = ", ".join(f"{k}={int(v)}" for k, v in list(vals.items())[:4])
-                lines.append(f" • {self.cfg.channel(ch)['label']}: {top}")
+                parts = []
+                for k, v in list(vals.items())[:4]:
+                    if "avg" in k:                      # trung bình: không cộng dồn
+                        v = v / max(cnt[ch].get(k, 1), 1)
+                    if "time" in k and ch.startswith("fb_page"):   # Facebook trả mili-giây
+                        parts.append(f"{k}={v / 1000:.0f}s")
+                    else:
+                        parts.append(f"{k}={int(v)}")
+                lines.append(f" • {self.cfg.channel(ch)['label']}: {', '.join(parts)}")
         errs = [e for e in self.store.events_since(since) if e["level"] == "error"]
         if errs:
             lines.append(f"🛠 Lỗi 24h: {len(errs)} (mới nhất: {errs[-1]['message'][:120]})")
-        lines.append(f"Kho dự phòng: BMA {len(self.store.list_backups('bma'))}, CN {len(self.store.list_backups('cn'))}")
+        kho = f"Kho dự phòng: BMA {len(self.store.list_backups('bma'))}"
+        if self.cfg.settings.get("backup", {}).get("min_cn", 0):
+            kho += f", CN {len(self.store.list_backups('cn'))}"
+        lines.append(kho)
         text = "\n".join(lines)
         self.tg.send(text)
         return text
