@@ -1,0 +1,30 @@
+name: dang-tay-1412   # đăng tay 1 lần video Tin AI 14/12 theo lệnh anh Bắc; chỉ chạy khi đẩy lên nhánh dang-tay-1412
+on:
+  push:
+    branches: [dang-tay-1412]
+permissions: { contents: read }
+concurrency: { group: dang-tay-1412, cancel-in-progress: false }
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_BMA: ${{ secrets.YT_REFRESH_TOKEN_BMA }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FB_PAGE_ID_BMA: ${{ secrets.FB_PAGE_ID_BMA }}
+      FB_PAGE_TOKEN_BMA: ${{ secrets.FB_PAGE_TOKEN_BMA }}
+      FB_PAGE_ID_VAT: ${{ secrets.FB_PAGE_ID_VAT }}
+      FB_PAGE_TOKEN_VAT: ${{ secrets.FB_PAGE_TOKEN_VAT }}
+      FB_PAGE_ID_CTY: ${{ secrets.FB_PAGE_ID_CTY }}
+      FB_PAGE_TOKEN_CTY: ${{ secrets.FB_PAGE_TOKEN_CTY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt
+      - run: python dang-tay-1412/dang.py
