@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sắm Tết cùng Deal Ngon Mỗi Ngày</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta property="og:image" content="https://samtet-dealngon.vercel.app/thumb.jpg">
+<meta property="og:title" content="Sắm Tết cùng Deal Ngon Mỗi Ngày">
+<meta property="og:description" content="48 món Tết chọn sẵn trên Shopee: bánh kẹo, hạt, mứt, hộp quà, trang trí, khay mứt.">
+<meta property="og:url" content="https://samtet-dealngon.vercel.app/">
+<meta property="og:type" content="website">
+<link rel="icon" href="brand/avatar.png">
+<meta name="claude:search" content="Trang tuyển chọn đồ sắm Tết Đinh Mùi 2027 trên Shopee: bánh kẹo, hạt, mứt, hộp quà, trang trí, khay mứt. Người xem tìm kiếm, lọc theo nhóm và giá, lưu danh sách Tết và mở link mua. Giao diện đỏ, xanh lá, vàng kiểu Tết với hoa mai, đèn lồng. Giống trang affiliate, landing page bán hàng Tết.">
+<meta name="description" content="48 món sắm Tết tuyển chọn trên Shopee: bánh kẹo, hạt, mứt, hộp quà, trang trí, khay mứt. Hàng bán chạy, đánh giá từ 4.7 sao, giá đang giảm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#F2545B; --red-d:#D63A42; --green:#0B6B5B; --green-d:#08534A;
+  --gold:#FFC94D; --gold-l:#FFE3A3; --navy:#1E293B; --cream:#FFF6E6;
+  --ink:#1E293B; --muted:#6B7489; --line:#EFE3CC; --card:#fff;
+  --r:16px; --shadow:0 6px 24px rgba(30,41,59,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito",system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,246,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand img{width:40px;height:40px}
+.brand b{display:block;font-weight:900;font-size:17px;letter-spacing:-.2px;line-height:1}
+.brand b .d{color:var(--red)} .brand b .n{color:var(--green)}
+.brand small{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:var(--red);margin-top:1px;line-height:1}
+.search{flex:1;max-width:520px;position:relative}
+.search input{width:100%;height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 18px 0 44px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border .2s}
+.search input:focus{border-color:var(--red)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.cartbtn{margin-left:auto;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;flex-shrink:0}
+.cartbtn .cnt{background:var(--gold);color:var(--navy);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:#FDF0DC url(brand/banner.jpg) center/cover no-repeat;min-height:42.85vw}
+.hero .wrap>div{max-width:calc(38vw - max(0px,(100vw - 1200px)/2))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,246,230,.92) 0%,rgba(255,246,230,.7) 30%,rgba(255,246,230,0) 42%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.37fr) minmax(0,.63fr);align-items:center;padding-top:24px;padding-bottom:5vw;position:relative;z-index:2;min-height:inherit}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--red-d)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(11,107,91,.15)}
+.hero h1{font-size:clamp(26px,2.6vw,40px);line-height:1.05;font-weight:900;letter-spacing:-1.5px;margin:18px 0 14px;color:var(--navy)}
+.hero h1 .d{color:var(--red)} .hero h1 .n{color:var(--green)}
+.hero p.lead{font-size:clamp(15px,1.25vw,18px);color:#46506A;max-width:540px}
+.hero .ctas{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(242,84,91,.3)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats div b{display:block;font-size:26px;font-weight:900;color:var(--navy)}
+.stats div span{font-size:13px;color:var(--muted)}
+.countdown{margin-top:28px;display:inline-flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px}
+.countdown .lbl{font-size:13px;opacity:.8;line-height:1.3}
+.countdown .t{display:flex;gap:8px}
+.countdown .t div{text-align:center;min-width:44px}
+.countdown .t b{display:block;font-size:22px;font-weight:800;color:var(--gold)}
+.countdown .t span{font-size:11px;opacity:.7}
+.petal{position:absolute;z-index:3;pointer-events:none;opacity:.9;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}100%{transform:translate(60px,110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}}
+
+/* Sections */
+section{padding:56px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sh h2{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.6px;color:var(--navy)}
+.sh h2 em{font-style:normal;color:var(--red)}
+.sh p{color:var(--muted);font-size:15px;margin-top:4px}
+
+/* Picks */
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pick{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:130px 1fr;border:1px solid var(--line);transition:transform .2s}
+.pick:hover{transform:translateY(-3px)}
+.pick .ph{background:#F7F1E6;position:relative}
+.pick .ph img{width:100%;height:100%;object-fit:cover}
+.pick .bd{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.pick .why{font-size:12px;font-weight:700;color:var(--green-d);background:#E6F4EE;border-radius:6px;padding:3px 8px;align-self:flex-start}
+.pick h3{font-size:14.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pick .pr{margin-top:auto;display:flex;align-items:baseline;gap:8px}
+
+/* Filters */
+.toolbar{position:sticky;top:68px;z-index:40;background:var(--cream);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;height:40px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:14px;color:var(--navy);display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.chip:hover{border-color:var(--red)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.prices{display:flex;gap:6px;flex-wrap:wrap}
+.prices .chip{height:34px;font-size:13px;padding:0 12px}
+.prices .chip.on{background:var(--navy);border-color:var(--navy)}
+select{height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:14px;padding:0 10px;color:var(--navy)}
+.count{font-size:13px;color:var(--muted)}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .ph{position:relative;aspect-ratio:1/1;background:#F7F1E6}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-weight:800;font-size:12.5px;border-radius:8px;padding:4px 8px}
+.save{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .15s}
+.save:hover{transform:scale(1.1)}
+.save svg{width:18px;height:18px;color:var(--muted)}
+.save.on svg{color:var(--red);fill:var(--red)}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green-d)}
+.card h3{font-size:14.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.price{font-size:19px;font-weight:800;color:var(--red)}
+.old{font-size:13px;color:var(--muted);text-decoration:line-through}
+.meta{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.meta .st{color:#E8A317}
+.buy{margin-top:auto;height:42px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s}
+.buy:hover{background:var(--green-d)}
+.empty{text-align:center;padding:60px 20px;color:var(--muted);grid-column:1/-1}
+
+/* Combos */
+.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.combo{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.combo::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+.combo .tag{font-size:12px;font-weight:800;color:var(--c);letter-spacing:.5px;text-transform:uppercase}
+.combo h3{font-size:21px;font-weight:900;color:var(--navy);letter-spacing:-.3px}
+.combo ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.combo li a{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:6px;border-radius:10px;transition:background .15s}
+.combo li a:hover{background:var(--cream)}
+.combo li img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#F7F1E6}
+.combo li span{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.combo li b{font-weight:700;color:var(--navy);white-space:nowrap}
+.combo .tot{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.combo .tot b{font-size:22px;font-weight:900;color:var(--red)}
+.combo .tot small{font-size:12.5px;color:var(--muted);display:block}
+
+/* Tips */
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tip{background:#fff;border-radius:18px;padding:20px;border:1px solid var(--line)}
+.tip .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--gold-l);font-size:21px;margin-bottom:12px}
+.tip h4{font-size:16px;font-weight:800;margin-bottom:6px;color:var(--navy)}
+.tip p{font-size:14px;color:#55607A}
+
+/* Drawer */
+.drawer{position:fixed;inset:0;z-index:100;display:none}
+.drawer.open{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(30,41,59,.45)}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;display:flex;flex-direction:column;animation:slide .25s ease}
+@keyframes slide{from{transform:translateX(100%)}}
+.drawer .hd{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer .hd h3{font-size:18px;font-weight:800}
+.drawer .ls{flex:1;overflow:auto;padding:10px 14px}
+.drawer .it{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px}
+.drawer .it:hover{background:var(--cream)}
+.drawer .it img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#F7F1E6}
+.drawer .it div{flex:1;font-size:13.5px;line-height:1.35}
+.drawer .it div b{display:block;color:var(--red);margin-top:2px}
+.drawer .it .x{width:30px;height:30px;border-radius:50%;color:var(--muted);font-size:18px}
+.drawer .ft{padding:16px 20px;border-top:1px solid var(--line)}
+.drawer .ft .sum{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:6px}
+.drawer .ft p{font-size:12.5px;color:var(--muted)}
+
+/* Footer */
+footer{background:var(--navy);color:#C9D1E3;padding:44px 0 30px;margin-top:20px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h5{color:#fff;font-size:15px;margin-bottom:10px}
+footer p,footer a{font-size:14px}
+footer a:hover{color:var(--gold)}
+footer .soc{display:flex;flex-direction:column;gap:6px}
+footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:18px;font-size:12.5px;color:#93A0BD}
+.disc{background:#FFF1D6;border:1px solid #F3D9A4;border-radius:12px;padding:10px 14px;font-size:13px;color:#6B5420;margin-top:18px}
+
+@media (max-width:1000px){
+  .hero{background:var(--cream);min-height:0}
+  .hero::after{display:none}
+  .hero .wrap>div{max-width:none}
+  .hero::before{content:"";display:block;aspect-ratio:1916/821;background:url(brand/banner.jpg) center/cover}
+  .hero .wrap{grid-template-columns:1fr;padding-top:20px;padding-bottom:36px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .picks,.combos{grid-template-columns:1fr 1fr}
+  .tips{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .picks,.combos{grid-template-columns:1fr}
+  .hbar{gap:10px;height:62px}
+  .brand div{display:none}
+  .cartbtn .tx{display:none}
+  .toolbar{top:62px}
+  footer .cols{grid-template-columns:1fr}
+  section{padding:40px 0}
+  .card h3{font-size:13.5px}
+  .price{font-size:17px}
+  .stats{gap:18px}
+}
+/* badges & meta */
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bdg{font-size:11px;font-weight:800;border-radius:5px;padding:2px 6px;line-height:1.3}
+.bdg.mall{background:#D0011B;color:#fff}.bdg.yt{background:#EE4D2D;color:#fff}
+.shop{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.from{font-size:12px;color:var(--muted);font-weight:700;margin-right:2px}
+/* share */
+.sharebar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.sharebar b{font-size:16px;margin-right:auto}
+.sbtn{height:42px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy)}
+.sbtn.fb{background:#1877F2;border-color:#1877F2;color:#fff}.sbtn.zl{background:#0068FF;border-color:#0068FF;color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.sharedbox{background:#E8F5F1;border:1.5px solid #9ED3C3;border-radius:16px;padding:14px 16px;margin-bottom:18px;display:none}
+.sharedbox.on{display:block}
+/* budget */
+.budget{background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px}
+.budget label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
+.budget input[type=number]{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-size:18px;font-weight:800;padding:0 14px;color:var(--navy)}
+.budget input:focus{outline:2px solid var(--green);border-color:var(--green)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.seg button.on{background:var(--green);border-color:var(--green);color:#fff}
+.bres ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.bres li a{display:flex;gap:10px;align-items:center;padding:6px;border-radius:10px;font-size:14px}
+.bres li a:hover{background:var(--cream)}
+.bres li img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#F7F1E6;flex-shrink:0}
+.bres li span{flex:1;line-height:1.35}
+.bres .tot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);margin-top:10px;padding-top:12px;font-weight:800}
+.bres .tot b{font-size:22px;color:var(--red-d);font-family:Montserrat,sans-serif}
+/* vouchers */
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vc{background:#fff;border:1.5px dashed var(--red);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.vc:hover{transform:translateY(-3px)}
+.vc b{font-family:Montserrat,sans-serif;font-size:16px;color:var(--navy)}
+.vc p{font-size:13.5px;color:#55607A;flex:1}
+.vc span{font-weight:800;font-size:13.5px;color:var(--red-d)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tl div{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--c,var(--green))}
+.tl small{display:block;font-weight:800;color:var(--muted);font-size:12px}
+.tl b{display:block;font-family:Montserrat,sans-serif;font-size:17px;color:var(--navy);margin:2px 0}
+.tl p{font-size:13.5px;color:#55607A}
+.note2{font-size:13px;color:var(--muted);margin-top:12px}
+/* reviews */
+.rvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rv{background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.rv .ph{aspect-ratio:16/10;background:#F7F1E6}.rv .ph img{width:100%;height:100%;object-fit:cover}
+.rv .bd{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rv h3{font-size:15.5px;line-height:1.35}
+.rv .open{margin-top:auto;height:40px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;font-size:14px}
+.modal{position:fixed;inset:0;z-index:150;display:none}
+.modal.open{display:block}
+.modal .bg{position:absolute;inset:0;background:rgba(30,41,59,.5)}
+.modal .box{position:relative;max-width:640px;margin:5vh auto;background:#fff;border-radius:20px;max-height:90vh;overflow:auto;padding:22px}
+.modal .x{position:absolute;right:12px;top:10px;font-size:26px;width:40px;height:40px}
+.modal h3{font-size:20px;margin:6px 40px 10px 0}
+.modal h4{font-size:15px;margin:14px 0 6px;font-family:Montserrat,sans-serif}
+.modal ul{padding-left:20px;font-size:14.5px;color:#3B465E;display:flex;flex-direction:column;gap:4px}
+.modal .src{font-size:12.5px;color:var(--muted);margin-top:12px}
+@media (max-width:1000px){.budget{grid-template-columns:1fr}.vgrid{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr 1fr}.rvs{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.rvs{grid-template-columns:1fr}.tl{grid-template-columns:1fr}}
+h1,h2,h3,.brand b,.price,.btn,.buy,.chip,.combo .tot b,.stats b,.countdown b,.cartbtn{font-family:"Montserrat","Nunito",system-ui,sans-serif}
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="#top" aria-label="Deal Ngon Mỗi Ngày">
+      <img src="brand/avatar.png" alt="" width="40" height="40" style="border-radius:10px">
+      <div><b><span class="n">Deal Ngon</span></b><small class="d">Mỗi Ngày</small></div>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Tìm bánh quy, hạt điều, mứt, lì xì, khay mứt…" autocomplete="off">
+    </label>
+    <button class="cartbtn" id="openList" aria-label="Danh sách sắm Tết">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+      <span class="tx">Danh sách Tết</span><span class="cnt" id="cnt">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>Cập nhật giá ngày 15/12/2026</span>
+      <h1>Đồ Tết <span class="n">ngon</span>, giá <span class="d">tốt</span>, chọn sẵn cho bạn</h1>
+      <p class="lead">48 món Tết lọc sẵn trên Shopee: hàng bán chạy, từ 4.7 sao, đang giảm giá. Bánh kẹo, hạt, mứt, hộp quà, đồ trang trí, khay mứt.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#shop">Xem 48 món Tết <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#combo">Combo theo ngân sách</a>
+      </div>
+      <div class="countdown" aria-live="polite">
+        <div class="lbl">Còn đến<br><b style="color:#fff">Mùng 1 Tết</b></div>
+        <div class="t"><div><b id="cd-d">–</b><span>ngày</span></div><div><b id="cd-h">–</b><span>giờ</span></div><div><b id="cd-m">–</b><span>phút</span></div></div>
+      </div>
+    </div>
+      </div>
+</div>
+
+<section id="picks">
+  <div class="wrap">
+    <div class="sh"><div><h2>Deal Ngon <em>gợi ý</em></h2><p>6 món đáng mua nhất mùa Tết này, chọn theo độ bán chạy, điểm đánh giá và mức giảm.</p></div></div>
+    <div class="picks" id="pickList"></div>
+  </div>
+</section>
+
+<section id="shop" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><div><h2>Tất cả món <em>sắm Tết</em></h2><p>Bấm ♡ để đưa món vào danh sách Tết của bạn, cộng tiền tự động.</p></div></div>
+    <div class="sharedbox" id="sharedBox"></div>
+    <div class="toolbar">
+      <div class="chips" id="cats"></div>
+      <div class="row2">
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><div class="prices" id="prices"></div><button class="chip" id="mallOnly" style="height:34px;font-size:13px;padding:0 12px">Chỉ Shopee Mall</button></div>
+        <div style="display:flex;gap:10px;align-items:center"><span class="count" id="count"></span>
+          <select id="sort" aria-label="Sắp xếp">
+            <option value="def">Gợi ý</option>
+            <option value="sold">Bán chạy nhất</option>
+            <option value="disc">Giảm nhiều nhất</option>
+            <option value="asc">Giá thấp → cao</option>
+            <option value="desc">Giá cao → thấp</option>
+            <option value="rate">Đánh giá cao</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="ngansach">
+  <div class="wrap">
+    <div class="sh"><div><h2>Nhập ngân sách, <em>ra giỏ Tết</em></h2><p>Gõ số tiền bạn định chi, chọn mục đích. Trang tự ghép các món vừa túi tiền từ danh sách trên.</p></div></div>
+    <div class="budget">
+      <div>
+        <label for="bAmt">Ngân sách của bạn (đồng)</label>
+        <input id="bAmt" type="number" inputmode="numeric" min="0" step="10000" value="500000">
+        <div class="seg" style="margin-top:8px" id="bPre"><button data-b="200000">200k</button><button data-b="500000">500k</button><button data-b="1000000">1 triệu</button><button data-b="2000000">2 triệu</button></div>
+        <label>Mua để làm gì?</label>
+        <div class="seg" id="bGoal"><button data-g="nha" class="on">Đón Tết ở nhà</button><button data-g="bieu">Biếu tặng</button><button data-g="trangtri">Trang trí nhà</button></div>
+        <p class="note2">Cách ghép: mỗi nhóm hàng lấy món bán chạy nhất còn vừa ngân sách. Giá tính theo phân loại rẻ nhất trên Shopee.</p>
+      </div>
+      <div class="bres" id="bRes"></div>
+    </div>
+  </div>
+</section>
+
+<section id="combo" style="background:linear-gradient(180deg,var(--cream),#FFF1D6)">
+  <div class="wrap">
+    <div class="sh"><div><h2>Combo Tết <em>theo ngân sách</em></h2><p>Ghép sẵn từ các món trên. Bấm từng món để đặt trên Shopee.</p></div></div>
+    <div class="combos" id="combos"></div>
+  </div>
+</section>
+
+<section id="sanma">
+  <div class="wrap">
+    <div class="sh"><div><h2>Săn mã <em>trước khi đặt</em></h2><p>Lưu mã ở các trang khuyến mãi chính thức của Shopee rồi quay lại đặt món, đơn sẽ rẻ hơn.</p></div></div>
+    <div class="vgrid" id="vgrid"></div>
+    <p class="note2">Điều kiện từng mã do Shopee quy định và thay đổi theo ngày. Xem chi tiết ngay trên trang mã.</p>
+  </div>
+</section>
+
+<section id="lichtet">
+  <div class="wrap">
+    <div class="sh"><div><h2>Mốc giờ vàng <em>đặt hàng Tết</em></h2><p>Tết Đinh Mùi 2027: tháng Chạp năm Bính Ngọ chỉ có 29 ngày, không có ngày 30 Tết.</p></div></div>
+    <div class="tl">
+      <div style="--c:var(--green)"><small>Từ bây giờ</small><b>Đặt sớm</b><p>Hàng còn đủ mẫu, vận chuyển chưa dồn đơn Tết.</p></div>
+      <div style="--c:var(--gold)"><small>Thứ Bảy 30/01/2027</small><b>23 tháng Chạp</b><p>Ông Công Ông Táo. Nên chốt đơn đồ Tết trước ngày này.</p></div>
+      <div style="--c:var(--red)"><small>Thứ Năm 04/02/2027</small><b>28 tháng Chạp</b><p>Ngày đầu kỳ nghỉ Tết của cán bộ, công chức (04/02 – 10/02/2027).</p></div>
+      <div style="--c:var(--red-d)"><small>Thứ Sáu 05/02/2027</small><b>29 tháng Chạp</b><p>Giao thừa. Các hãng vận chuyển thường ngừng giao từ khoảng ngày này.</p></div>
+      <div style="--c:var(--navy)"><small>Thứ Bảy 06/02/2027</small><b>Mùng 1 Tết</b><p>Năm mới Đinh Mùi.</p></div>
+    </div>
+    <p class="note2">Lịch nghỉ Tết 2027 của Shopee Express, GHN, J&amp;T… chưa được công bố (tính đến 15/12/2026). Tham khảo năm trước: Tết 2026, SPX Express ngừng nhận và giao hàng từ 29 Tết đến hết mùng 3 Tết. Trang sẽ cập nhật khi có lịch chính thức.</p>
+  </div>
+</section>
+
+<section id="review">
+  <div class="wrap">
+    <div class="sh"><div><h2>Soi kỹ <em>6 món đáng mua</em></h2><p>Tóm tắt thông tin từ trang sản phẩm và mô tả của shop, kèm điểm cần lưu ý trước khi đặt.</p></div></div>
+    <div class="rvs" id="rvs"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><div><h2>Mẹo <em>săn deal Tết</em> trên Shopee</h2></div></div>
+    <div class="tips">
+      <div class="tip"><div class="ic">🎫</div><h4>Lưu mã trước khi mua</h4><p>Vào mục Voucher của Shopee lưu mã miễn phí vận chuyển và mã giảm của shop, rồi mới thanh toán.</p></div>
+      <div class="tip"><div class="ic">📦</div><h4>Gom đơn cùng shop</h4><p>Nhiều món Richy, Majestic ở cùng gian hàng Richy. Gom chung một đơn để dễ dùng mã giảm phí vận chuyển.</p></div>
+      <div class="tip"><div class="ic">🗓️</div><h4>Đặt trước 23 tháng Chạp</h4><p>Tức Thứ Bảy 30/01/2027. Cận Tết đơn vị vận chuyển dồn đơn, đặt sớm để hàng về kịp bày mâm, biếu quà.</p></div>
+      <div class="tip"><div class="ic">⭐</div><h4>Đọc đánh giá có ảnh</h4><p>Với đồ ăn, xem kỹ hạn dùng và ảnh thật người mua đăng. Đồ trang trí thì xem kích thước.</p></div>
+    </div>
+    <div class="disc">Giá và khuyến mãi lấy từ Shopee ngày 15/12/2026 và có thể đã thay đổi. Giá cuối cùng là giá hiển thị trên Shopee khi bạn đặt hàng. Trang có dùng liên kết tiếp thị Shopee: bạn mua với giá không đổi, Deal Ngon Mỗi Ngày nhận một khoản hoa hồng nhỏ để duy trì kênh.</div>
+    <div class="sharebar" style="margin-top:22px"><b>Thấy hữu ích? Gửi cho người nhà cùng sắm Tết</b><button class="sbtn zl" data-share="copy">Sao chép link gửi Zalo</button><a class="sbtn fb" id="fbShare" target="_blank" rel="noopener">Chia sẻ Facebook</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand" style="margin-bottom:12px"><img src="brand/avatar.png" alt="" width="40" height="40" style="border-radius:10px"><div style="display:block"><b><span style="color:#fff">Deal Ngon</span></b><small style="color:#FF7A80">Mỗi Ngày</small></div></div>
+        <p>Tuyển chọn – Giá tốt – Review có tâm. Mỗi ngày một món đáng tiền trên Shopee.</p>
+      </div>
+      <div><h5>Theo dõi kênh</h5><div class="soc">
+        <a href="https://www.youtube.com/@dealngonmoingay84" target="_blank" rel="noopener">YouTube @dealngonmoingay84</a>
+        <a href="https://www.tiktok.com/@dealngonmoingay84" target="_blank" rel="noopener">TikTok @dealngonmoingay84</a>
+      </div></div>
+      <div><h5>Danh mục</h5><div class="soc" id="footCats"></div></div>
+    </div>
+    <div class="note">© 2027 Deal Ngon Mỗi Ngày. Shopee là thương hiệu của Shopee Việt Nam. Trang này là kênh tiếp thị liên kết độc lập, không thuộc Shopee.</div>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Danh sách sắm Tết">
+  <div class="bg" data-close></div>
+  <div class="pn">
+    <div class="hd"><h3>Danh sách sắm Tết</h3><button data-close aria-label="Đóng" style="font-size:24px">×</button></div>
+    <div class="ls" id="listItems"></div>
+    <div class="ft"><div class="sum"><span>Tạm tính</span><span id="sum">0đ</span></div><p>Bấm vào từng món để mở Shopee và đặt hàng. Giá tính theo phân loại rẻ nhất.</p><button class="sbtn zl" data-share="list" style="margin-top:10px;width:100%;justify-content:center">Gửi danh sách này cho người nhà</button></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="bg" data-mclose></div><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P = [{"i": 0, "c": "banhkeo", "n": "Bánh kẹo, hạt, mứt Tết cân ký – hơn 70 lựa chọn (túi 250–500g)", "p": 38000, "o": 69000, "r": 4.9, "img": "sg-11134201-82597-mw6os80kdxqdf3", "u": "https://s.shopee.vn/4Vf9uuTO1B", "s": "Tiệm Ăn Vặt Thuỳ Bùi", "m": 0, "sold": "60k+", "rv": "6,6k", "b": "YT+", "u2": "https://s.shopee.vn/5qAXVNpCNG"}, {"i": 1, "c": "banhkeo", "n": "Kẹo cà phê không đường mix 8 vị (gói 100g–500g)", "p": 14900, "o": 35000, "r": 4.9, "img": "vn-11134207-81ztc-mv92ul2k3bb735", "u": "https://s.shopee.vn/40itJzVI26", "s": "Uyên Candy", "m": 0, "sold": "20k+", "rv": "2,7k", "b": "YT+", "u2": "https://s.shopee.vn/5fr7J4ppiF"}, {"i": 2, "c": "banhkeo", "n": "Bánh quy cân mix nhiều vị", "p": 35000, "o": 85000, "r": 4.9, "img": "sg-11134201-22110-7qwja64k2cjvdf", "u": "https://s.shopee.vn/4B2JWIUeh9", "s": "Shophoalananh", "m": 0, "sold": "20k+", "rv": "3,9k", "b": "", "u2": "https://s.shopee.vn/6AnNtznvhM"}, {"i": 3, "c": "banhkeo", "n": "Bánh kẹo phủ dừa nhân đậu phộng (500g / 1kg)", "p": 55000, "o": 100000, "r": 4.9, "img": "sg-11134253-825af-msot6xvuovly86", "u": "https://s.shopee.vn/50bQVpRU0K", "s": "Tiệm ăn vặt nhà Sữa", "m": 0, "sold": "8k+", "rv": "822", "b": "", "u2": "https://s.shopee.vn/60TxhgoZ2L"}, {"i": 4, "c": "banhkeo", "n": "Bánh quy Richy hộp thiếc tròn Tết 2027 – BST Lộc, nhiều màu", "p": 52000, "o": 100000, "r": 4.9, "img": "vn-11134207-81ztc-mvn174bw5f605d", "u": "https://s.shopee.vn/5Auqi8QqfN", "s": "RICHY OFFICIAL STORE", "m": 1, "sold": "6k+", "rv": "333", "b": "Mall", "u2": "https://s.shopee.vn/6VQEIbmf1S"}, {"i": 5, "c": "banhkeo", "n": "Hộp bánh quy Cookies Majestic Richy Tết 2027 – nhiều mẫu", "p": 51000, "o": 80000, "r": 4.9, "img": "vn-11134207-81ztc-mwl42fakvpqpd3", "u": "https://s.shopee.vn/8po94sNGp0", "s": "RICHY – Gian Hàng Chính Hãng", "m": 1, "sold": "10k+", "rv": "910", "b": "Mall", "u2": "https://s.shopee.vn/6fjeUuyGMG"}, {"i": 6, "c": "banhkeo", "n": "Hộp bánh quy bơ Richy Majestic hộp thiếc – nhiều mẫu Tết", "p": 95400, "o": 120000, "r": 4.9, "img": "vn-11134207-81ztc-mwqkkhvuzgg5ce", "u": "https://s.shopee.vn/8fUisZNu9z", "s": "RICHY – Gian Hàng Chính Hãng", "m": 1, "sold": "6k+", "rv": "676", "b": "Mall", "u2": "https://s.shopee.vn/6q34hDxd1J"}, {"i": 7, "c": "banhkeo", "n": "Combo bánh Richy Tết: Karo gấu, Kenju, hoa cúc – nhiều lựa chọn", "p": 136800, "o": 250000, "r": 4.9, "img": "vn-11134207-81ztc-muiyjfag9nnl21", "u": "https://s.shopee.vn/8VBIgGOXUy", "s": "RICHY – Gian Hàng Chính Hãng", "m": 1, "sold": "5k+", "rv": "968", "b": "Mall", "u2": "https://s.shopee.vn/70MUtWwzgM"}, {"i": 8, "c": "banhkeo", "n": "Bánh Richy Merry hộp Tết Long Phụng, Kim Dương – nhiều mẫu", "p": 110700, "o": 200000, "r": 4.9, "img": "vn-11134207-81ztc-mw6w6h3gye4qbf", "u": "https://s.shopee.vn/8KrsTxPApx", "s": "RICHY – Gian Hàng Chính Hãng", "m": 1, "sold": "2k+", "rv": "450", "b": "Mall", "u2": "https://s.shopee.vn/7Afv5pwMLP"}, {"i": 9, "c": "hat", "n": "Granola siêu hạt TANU NUTS gói nhỏ – nhiều vị", "p": 162900, "o": 185000, "r": 5.0, "img": "vn-11134207-81ztc-mlosuz38ejv3fb", "u": "https://s.shopee.vn/8AYSHePoAw", "s": "TANU NUTS - Hạt dinh dưỡng", "m": 0, "sold": "30k+", "rv": "1,5k", "b": "YT+", "u2": "https://s.shopee.vn/60Txhh0niC"}, {"i": 10, "c": "hat", "n": "Hạt dinh dưỡng mix gói nhỏ (combo 20 / 30 / 50 gói)", "p": 117900, "o": 140000, "r": 5.0, "img": "sg-11134253-824hk-mq0xm2eawgzz49", "u": "https://s.shopee.vn/5fr7J3hRBs", "s": "Tina shop hang Auth", "m": 0, "sold": "10k+", "rv": "1,1k", "b": "YT", "u2": "https://s.shopee.vn/8fUisazW7w"}, {"i": 11, "c": "hat", "n": "Hạt dinh dưỡng mix Trần Anh Food – nhiều kiểu mix (250g / 500g)", "p": 87175, "o": 120000, "r": 4.8, "img": "vn-11134201-23020-04ryabdlgvnv30", "u": "https://s.shopee.vn/5qAXVMgnqv", "s": "Trần Anh Food", "m": 0, "sold": "40k+", "rv": "7k", "b": "", "u2": "https://s.shopee.vn/8po94tysmz"}, {"i": 12, "c": "hat", "n": "Hạt tẩm vị mix trái cây sấy Kam Yuen (combo 5 / 10 gói)", "p": 29900, "o": 45000, "r": 4.9, "img": "vn-11134207-81ztc-ml5uaa5h00ldae", "u": "https://s.shopee.vn/5LEGuRihrq", "s": "Ăn Vặt Bé Mầm", "m": 0, "sold": "10k+", "rv": "1,7k", "b": "YT+", "u2": "https://s.shopee.vn/907ZHCyFS2"}, {"i": 13, "c": "hat", "n": "Ngũ cốc siêu hạt mix 5 vị Olaben hộp 500g", "p": 374976, "o": 389000, "r": 4.9, "img": "vn-11134207-81ztc-mm1mqsk5unlv9d", "u": "https://s.shopee.vn/5VXh6ki4Wt", "s": "Olaben Nutrition", "m": 1, "sold": "10k+", "rv": "842", "b": "Mall", "u2": "https://s.shopee.vn/9AQzTVxc75"}, {"i": 14, "c": "hat", "n": "Hạt dinh dưỡng mix Quiin Nuts 450g (hũ, túi, hộp giấy)", "p": 157500, "o": 200000, "r": 4.8, "img": "vn-11134207-7ras8-mdmqxbc8veep83", "u": "https://s.shopee.vn/7fcBgjZp8K", "s": "Hạt dinh dưỡng quiin nuts", "m": 0, "sold": "50k+", "rv": "10k", "b": "YT", "u2": "https://s.shopee.vn/9KkPfowym8"}, {"i": 15, "c": "hat", "n": "Hạt dinh dưỡng mix cao cấp TPNut (mix 3–6 loại hạt)", "p": 188100, "o": 230000, "r": 4.9, "img": "sg-11134253-825aa-mqt8g1x8ozybb5", "u": "https://s.shopee.vn/6L6o6HnhP6", "s": "Hạt dinh dưỡng - TPNut", "m": 0, "sold": "10k+", "rv": "1,7k", "b": "YT+", "u2": "https://s.shopee.vn/A006T33EzE"}, {"i": 16, "c": "hat", "n": "Hạt tẩm vị ăn liền mix đậu, trái cây sấy (250g / 500g / 1kg)", "p": 45999, "o": 80000, "r": 4.9, "img": "sg-11134253-824j1-mpg789pi054xd4", "u": "https://s.shopee.vn/6VQEIan449", "s": "UMI_FOODS", "m": 0, "sold": "6k+", "rv": "817", "b": "", "u2": "https://s.shopee.vn/AAJWfM2beH"}, {"i": 17, "c": "hat", "n": "Hạt mix không hạt bí Thanh Nhàn 500g – nhiều kiểu", "p": 148680, "o": 280000, "r": 4.9, "img": "vn-11134207-820l4-mjsep1ga4gskf1", "u": "https://s.shopee.vn/60Txhfoy54", "s": "Thanh Nhàn - Chuyên Hạt Dưỡng", "m": 0, "sold": "6k+", "rv": "1,9k", "b": "YT+", "u2": "https://s.shopee.vn/AKcwrf1yJK"}, {"i": 18, "c": "mut", "n": "Ô mai xí muội Colorful Plum – combo nhiều vị", "p": 50000, "o": 90000, "r": 4.9, "img": "vn-11134207-820l4-mi2pydac2fpfc8", "u": "https://s.shopee.vn/6AnNtyoKk7", "s": "SWOT - Review Hàng Mỹ", "m": 0, "sold": "30k+", "rv": "3,4k", "b": "YT", "u2": "https://s.shopee.vn/AUwN3y1KyN"}, {"i": 19, "c": "mut", "n": "Mứt Boduo 1kg pha trà: vải, ổi, bưởi, hoa hồng…", "p": 132800, "o": 160000, "r": 5.0, "img": "sg-11134253-8260w-mmdvasjf5tkx49", "u": "https://s.shopee.vn/5fr7J3qEl2", "s": "Nguyên liệu pha chế Thạo Nga", "m": 0, "sold": "10k+", "rv": "1,7k", "b": "", "u2": "https://s.shopee.vn/80F25NAr2u"}, {"i": 20, "c": "mut", "n": "Mứt dạng túi Gấu Lermao 1kg – nhiều vị", "p": 123750, "o": 137500, "r": 5.0, "img": "sg-11134201-7rcc3-lttkdunm38zq01", "u": "https://s.shopee.vn/AUwN3wgqIf", "s": "Diệp Trà Chi Nhánh Miền Nam", "m": 0, "sold": "10k+", "rv": "1,3k", "b": "YT+", "u2": "https://s.shopee.vn/115HkVlKkN"}, {"i": 21, "c": "mut", "n": "Mứt chùm ruột chua cay ít ngọt Mứt Kim Anh (hũ 250g / 500g)", "p": 33120, "o": 45000, "r": 4.9, "img": "sg-11134253-825a7-mv2r3qozedqgf8", "u": "https://s.shopee.vn/A006T1ikJa", "s": "Mứt Kim Anh", "m": 0, "sold": "7k+", "rv": "858", "b": "YT", "u2": "https://s.shopee.vn/BWAkyoVRE"}, {"i": 22, "c": "mut", "n": "Mứt hạt sen ít đường Senfarm – truyền thống, trà xanh, gừng", "p": 118800, "o": 132000, "r": 4.8, "img": "sg-11134201-22120-xz267gdnd0kv8c", "u": "https://s.shopee.vn/AAJWfKi6yd", "s": "Senfarm Tinh hoa Sen Việt", "m": 0, "sold": "6k+", "rv": "188", "b": "", "u2": "https://s.shopee.vn/1CkYfp8mD"}, {"i": 23, "c": "mut", "n": "Ô mai, mứt Tết đặc sản Hà Nội – hộp 200–250g", "p": 42000, "o": 65000, "r": 4.9, "img": "sg-11134253-8259e-mvqatpsiw93bc9", "u": "https://s.shopee.vn/8KrsTxp5hI", "s": "DÂU DÂU SHOP @", "m": 0, "sold": "5k+", "rv": "567", "b": "", "u2": "https://s.shopee.vn/W919anElK"}, {"i": 24, "c": "mut", "n": "Mứt bí băm loại ngon (1 gói / 2 gói)", "p": 60000, "o": 70000, "r": 5.0, "img": "sg-11134253-7rav4-maqsksai4yrn5c", "u": "https://s.shopee.vn/8VBIgGoSML", "s": "bob_mart", "m": 0, "sold": "5k+", "rv": "607", "b": "YT", "u2": "https://s.shopee.vn/LpaxHns6J"}, {"i": 25, "c": "mut", "n": "Mứt đào chẻ đôi sấy dẻo chua ngọt (500g / 1kg)", "p": 55000, "o": 65000, "r": 4.9, "img": "sg-11134253-825a7-muwc3gxngcu879", "u": "https://s.shopee.vn/gSRLsQjVT", "s": "Cửa hàng Yến Hoa", "m": 0, "sold": "9k+", "rv": "1,7k", "b": "", "u2": "https://s.shopee.vn/115HkVsxr4"}, {"i": 26, "c": "mut", "n": "Mứt đu đủ sợi 3 màu (500g / 1kg)", "p": 21000, "o": 31000, "r": 4.9, "img": "sg-11134253-821f6-mgw86oskg4qx0d", "u": "https://s.shopee.vn/W919ZRMqS", "s": "Cửa hàng Yến Hoa", "m": 0, "sold": "10k+", "rv": "1,5k", "b": "", "u2": "https://s.shopee.vn/1BOhwosKW7"}, {"i": 27, "c": "qua", "n": "Hộp quà Tết Kinh Đô Lộc 2027 (độc quyền online) – nhiều mẫu", "p": 184500, "o": 247000, "r": 4.9, "img": "vn-11134207-81ztc-mvpi3as9mih4c8", "u": "https://s.shopee.vn/LpaxGS0BR", "s": "Mondelez Kinh Do VN", "m": 1, "sold": "6k+", "rv": "627", "b": "Mall", "u2": "https://s.shopee.vn/1Li897rhBA"}, {"i": 28, "c": "qua", "n": "Hộp quà bánh kẹo Lộc Xuân Hữu Nghị – nhiều mẫu", "p": 139500, "o": 180000, "r": 4.9, "img": "vn-11134207-81ztc-mvydabc7uk1wfd", "u": "https://s.shopee.vn/BWAkxSdWQ", "s": "Hữu Nghị Food Store", "m": 0, "sold": "917", "rv": "79", "b": "YT", "u2": "https://s.shopee.vn/1W1YLQr3qD"}, {"i": 29, "c": "qua", "n": "Hộp quà gốm sứ 17 món – quà tất niên, quà biếu", "p": 219600, "o": 260000, "r": 5.0, "img": "vn-11134207-81ztc-mu0t39ykfwu8ef", "u": "https://s.shopee.vn/1CkYeTGrP", "s": "Gốm Sứ Decor Trâm Khúc", "m": 0, "sold": "1k+", "rv": "123", "b": "YT", "u2": "https://s.shopee.vn/1gKyXjqQVG"}, {"i": 30, "c": "qua", "n": "Hộp giấy đựng quà Tết 3 ngăn kèm túi xách (hộp rỗng) – nhiều mẫu", "p": 26000, "o": 36000, "r": 4.9, "img": "vn-11134207-81ztc-mvg3szntb0g56c", "u": "https://s.shopee.vn/6VQEIbE9Np", "s": "HỘP GIẤY ĐỨC MINH", "m": 0, "sold": "7k+", "rv": "353", "b": "YT", "u2": "https://s.shopee.vn/2gDVjZwWEb"}, {"i": 31, "c": "qua", "n": "Hộp giấy đựng quà Tết Song Lân, Long Phụng kèm túi (hộp rỗng)", "p": 60000, "o": 70000, "r": 4.7, "img": "sg-11134253-825a6-mvz7py37typz1d", "u": "https://s.shopee.vn/60TxhgG3Ok", "s": "HỘP GIẤY ĐỨC MINH", "m": 0, "sold": "1k+", "rv": "78", "b": "YT", "u2": "https://s.shopee.vn/3B9mKUucDi"}, {"i": 32, "c": "qua", "n": "Set 5 hộp kraft Đông Hồ đựng quà, vừa 2–6 hũ (hộp rỗng)", "p": 42000, "o": 52000, "r": 5.0, "img": "sg-11134201-7repv-m2l8l92mbchlc3", "u": "https://s.shopee.vn/6AnNtzFQ3n", "s": "156mart", "m": 0, "sold": "534", "rv": "42", "b": "", "u2": "https://s.shopee.vn/30qM8BvFYh"}, {"i": 33, "c": "qua", "n": "Combo 3 khay thuyền gói quà Tết", "p": 60500, "o": 75000, "r": 4.8, "img": "sg-11134253-825b4-mutytucnqccj0f", "u": "https://s.shopee.vn/5fr7J4HK4i", "s": "Xưởng in Hoa Việt", "m": 0, "sold": "10k+", "rv": "576", "b": "", "u2": "https://s.shopee.vn/3Vmcj6tLXo"}, {"i": 34, "c": "qua", "n": "Giỏ mây tre đựng quà Tết quai trúc – nhiều cỡ", "p": 15200, "o": 28000, "r": 4.8, "img": "vn-11134207-7ra0g-m6uuar4kf1bb59", "u": "https://s.shopee.vn/5qAXVNGgjl", "s": "Mây tre đan An Nhiên", "m": 0, "sold": "2k+", "rv": "95", "b": "", "u2": "https://s.shopee.vn/3LTCWntysn"}, {"i": 35, "c": "trangtri", "n": "Set nguyên liệu trang trí Tết 2027 Đón Xuân – nhiều mẫu", "p": 52000, "o": 100000, "r": 4.9, "img": "sg-11134253-825az-mtwnlzfhv9qcc8", "u": "https://s.shopee.vn/1Li896g8b4", "s": "Buôn Rẻ", "m": 0, "sold": "10k+", "rv": "2,1k", "b": "YT", "u2": "https://s.shopee.vn/9fNG4ReX4c"}, {"i": 36, "c": "trangtri", "n": "Set quạt giấy trang trí Tết 2027 – nhiều mẫu", "p": 17640, "o": 39000, "r": 4.9, "img": "vn-11134201-81ztc-mu0qy0yqheyr15", "u": "https://s.shopee.vn/1W1YLPfVG7", "s": "Em Xôi Gia Dụng", "m": 0, "sold": "6k+", "rv": "667", "b": "YT", "u2": "https://s.shopee.vn/9pggGkdtjf"}, {"i": 37, "c": "trangtri", "n": "Combo decor treo tường ngày Tết – nhiều mẫu", "p": 84050, "o": 180000, "r": 4.8, "img": "vn-11134207-81ztc-mu3qdsr39ma234", "u": "https://s.shopee.vn/2LafKwcKZI", "s": "Đông xưởng Tân Thanh", "m": 0, "sold": "4k+", "rv": "163", "b": "", "u2": "https://s.shopee.vn/A006T3dGOi"}, {"i": 38, "c": "trangtri", "n": "Set decor Tết Mã Đáo Thành Công – nhiều mẫu", "p": 25000, "o": 35000, "r": 4.8, "img": "sg-11134253-825ak-mv9l6pe6wmive7", "u": "https://s.shopee.vn/2Vu5XFbhEL", "s": "Ichi Mart", "m": 0, "sold": "7k+", "rv": "901", "b": "YT", "u2": "https://s.shopee.vn/AAJWfMcd3l"}, {"i": 39, "c": "trangtri", "n": "Set trang trí Tết Bách Lộc, Xuân Phát Tài 2027 – nhiều mẫu", "p": 76320, "o": 240000, "r": 4.8, "img": "vn-11134207-81ztc-mw6sr0vziu4xf2", "u": "https://s.shopee.vn/20xowKdbFG", "s": "Buôn Rẻ", "m": 0, "sold": "10k+", "rv": "2,2k", "b": "YT", "u2": "https://s.shopee.vn/AKcwrfbzio"}, {"i": 40, "c": "trangtri", "n": "Dây treo, liễn dán cửa hình Dê may mắn 2027 – nhiều mẫu", "p": 29000, "o": 99000, "r": 4.9, "img": "vn-11134201-81ztc-mustkceib85e7a", "u": "https://s.shopee.vn/6VQEIbVGgv", "s": "XT Home", "m": 0, "sold": "1k+", "rv": "193", "b": "YT", "u2": "https://s.shopee.vn/7pvbt4tPwo"}, {"i": 41, "c": "trangtri", "n": "Bao lì xì vuông 8x8 cán màng Tết 2027 (set 12 / 36 / 60 cái)", "p": 4250, "o": 20000, "r": 4.9, "img": "vn-11134207-81ztc-mumz1p8v99my35", "u": "https://s.shopee.vn/60TxhgXAhq", "s": "Phụ Kiện Giá Sỉ Aha24h", "m": 0, "sold": "3k+", "rv": "366", "b": "YT+", "u2": "https://s.shopee.vn/7fcBglu3Hn"}, {"i": 42, "c": "trangtri", "n": "Bao lì xì Tết 2027 Đinh Mùi đủ mẫu (gói 50 / 100 cái)", "p": 17550, "o": 50000, "r": 4.9, "img": "sg-11134253-825b2-mux6sw50xfd19f", "u": "https://s.shopee.vn/6AnNtzWXMt", "s": "Phụ Kiện Giá Sỉ Aha24h", "m": 0, "sold": "60k+", "rv": "8,7k", "b": "YT+", "u2": "https://s.shopee.vn/6q34hExDye"}, {"i": 43, "c": "trangtri", "n": "Bao lì xì Tết 2027 LADICARE thiết kế độc quyền (6–60 cái)", "p": 9900, "o": 40000, "r": 5.0, "img": "sg-11134201-825bd-mv5lfs3aaa6eb9", "u": "https://s.shopee.vn/4Vf9uvcska", "s": "LADICARE STORE", "m": 1, "sold": "4k+", "rv": "450", "b": "Mall", "u2": "https://s.shopee.vn/6fjeUvxrJd"}, {"i": 44, "c": "giadung", "n": "Khay đựng mứt Tết nhựa có nắp – khay 4 hũ, 6 hũ", "p": 135000, "o": 265000, "r": 4.9, "img": "vn-11134201-81ztc-mvxbopgmwsu8a5", "u": "https://s.shopee.vn/4LLjicdW5Z", "s": "Kho tổng Gia dụng Việt", "m": 0, "sold": "779", "rv": "82", "b": "YT", "u2": "https://s.shopee.vn/7Afv5qvxIk"}, {"i": 45, "c": "giadung", "n": "Khay mứt hình quả hồng – nhiều màu", "p": 148500, "o": 250000, "r": 4.9, "img": "sg-11134253-825b8-mus5u0qo3v2e74", "u": "https://s.shopee.vn/8KrsTyWoTZ", "s": "Online247 Sỉ Lẻ Việt - Trung", "m": 0, "sold": "1k+", "rv": "250", "b": "", "u2": "https://s.shopee.vn/7VIlUT3lEu"}, {"i": 46, "c": "giadung", "n": "Khay mứt Tết có quai cầm (5 hũ / 6 hũ)", "p": 139500, "o": 200000, "r": 4.7, "img": "vn-11134207-7ras8-m334c7e7sdfqc0", "u": "https://s.shopee.vn/8AYSHfXRoY", "s": "MAX..SMART", "m": 0, "sold": "425", "rv": "47", "b": "", "u2": "https://s.shopee.vn/7KzLIA4OZt"}, {"i": 47, "c": "giadung", "n": "Khay mứt Tết nhựa có nắp nhiều ngăn – nhiều mẫu", "p": 43000, "o": 70000, "r": 4.8, "img": "sg-11134253-8226w-mhtfsib673lwc6", "u": "https://s.shopee.vn/80F25MY59X", "s": "MAI HONG PHONG", "m": 0, "sold": "6k+", "rv": "780", "b": "", "u2": "https://s.shopee.vn/7pvbt52UZ0"}];
+const LK = {"gy": {"6": "https://s.shopee.vn/3LTCWoTJgr", "27": "https://s.shopee.vn/3qPT7jRPfy", "11": "https://s.shopee.vn/3g62vQS30x", "19": "https://s.shopee.vn/4B2JWLQ904", "44": "https://s.shopee.vn/40itK2QmL3", "42": "https://s.shopee.vn/qlrYDq25J"}, "cb": {"4": "https://s.shopee.vn/1gKyXkuUV9", "26": "https://s.shopee.vn/2BHF8fsaUG", "12": "https://s.shopee.vn/20xowMtDpF", "42": "https://s.shopee.vn/2Vu5XHrJoM", "36": "https://s.shopee.vn/2LafKyrx9L", "6": "https://s.shopee.vn/4B2JWLthjQ", "11": "https://s.shopee.vn/40itK2uL4P", "22": "https://s.shopee.vn/4Vf9uxsR3W", "47": "https://s.shopee.vn/4LLjiet4OV", "35": "https://s.shopee.vn/3Vmcj7wF5M", "27": "https://s.shopee.vn/7pvbt5pRGY", "15": "https://s.shopee.vn/7fcBgmq4bX", "29": "https://s.shopee.vn/5VXh6nyK08"}, "rv": {"6": "https://s.shopee.vn/2gDVjbHyZq", "27": "https://s.shopee.vn/2qWvvuHLEt", "11": "https://s.shopee.vn/50bQVt95qK", "19": "https://s.shopee.vn/5AuqiC8SVN", "44": "https://s.shopee.vn/4fya7HAMWI", "42": "https://s.shopee.vn/8VBIgK3XNJ"}, "sm": [["https://shopee.vn/m/VoucherXtra", "https://s.shopee.vn/A006T56pgI"], ["https://shopee.vn/m/sieu-sale-fmcg", "https://s.shopee.vn/AAJWfO6CLL"], ["https://shopee.vn/mall", "https://s.shopee.vn/9fNG4T86MG"], ["https://shopee.vn/flash_sale", "https://s.shopee.vn/9pggGm7T1J"]]};
+const SITE = "https://samtet-dealngon.vercel.app";
+const CATS = [["all","Tất cả","✨"],["banhkeo","Bánh kẹo","🍪"],["hat","Hạt dinh dưỡng","🥜"],["mut","Mứt & ô mai","🍬"],["qua","Hộp & giỏ quà","🎁"],["trangtri","Trang trí & lì xì","🧧"],["giadung","Khay mứt","🍱"]];
+const CATN = Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+const PR = [["all","Mọi mức giá",0,1e12],["a","Dưới 50k",0,50000],["b","50k – 150k",50000,150000],["c","Trên 150k",150000,1e12]];
+const PICKS = [6,27,11,19,44,42];
+const REV = {"6": {"sum": "Bánh quy bơ hộp thiếc của Richy, bán ở gian hàng chính hãng Richy trên Shopee Mall, có 23 phân loại mẫu hộp.", "info": ["Thương hiệu Richy, xuất xứ Việt Nam, hạn sử dụng 12 tháng (theo thông số shop ghi).", "Có 23 phân loại: Hộp Đỏ, Hộp Xanh, Đồng Tiền Vàng, Majestic Blue, Majestic Gold, Selection, mẫu đơn, Nhí 310g, Merry Nhật, Phong cảnh Việt, Kenju hoa, Kim tài, Long phụng…", "Shop mô tả bánh giòn xốp, vị bơ sữa, hộp thiếc vuông hợp làm quà biếu."], "note": ["Mỗi phân loại là một mẫu hộp khác nhau, giá và trọng lượng có thể khác. Bản \"Nhí 310g\" là hộp nhỏ hơn.", "Chọn đúng mẫu hộp trước khi bấm mua."]}, "27": {"sum": "Bộ quà Tết Kinh Đô Lộc 2027 bán độc quyền online tại gian hàng Mondelez Kinh Đô trên Shopee Mall, có 10 phân loại.", "info": ["Theo mô tả shop, bộ Lộc Vinh Hoa là hộp giấy dạng vali, tổng 1.163g, gồm 8 món:", "Cosy bánh quy bơ thập cẩm socola 315g; Ritz kẹp kem phô mai 106g; AFC hạt thảo mộc nấm phô mai 109g; LU bánh quy bơ nhân socola 80g.", "Slide khoai tây vị phô mai 60g; Oreo vị vani 248,4g; Cosy quế chocolate 117,6g; kẹo Halls chanh mật ong 140g.", "Các phân loại khác: Lộc Phú Quý (vàng, đỏ), Lộc Thịnh Vượng…"], "note": ["Danh sách 8 món ở trên là của bộ Lộc Vinh Hoa. Bộ khác có thể có món khác, xem kỹ ảnh từng phân loại.", "Shop ghi bánh Cosy có chứa lúa mì, trứng, sữa, đậu nành, đậu phộng. Người dị ứng nên đọc kỹ thành phần từng món."]}, "11": {"sum": "Hạt dinh dưỡng mix của Trần Anh Food, đã bán hơn 40 nghìn, 7 nghìn đánh giá, gửi hàng từ TP. Hồ Chí Minh.", "info": ["Có 7 kiểu mix (ví dụ Mix 6 hạt, Mix không điều, Mix hạt óc đỏ nhân…) và 3 quy cách: túi zip 250g, hũ 250g, 500g.", "Hạn sử dụng 6 tháng (theo thông số shop ghi). Xuất xứ Việt Nam.", "Tên sản phẩm của shop có nhắc granola và 5 loại hạt: macca, điều, óc chó, hạt bí, hạnh nhân."], "note": ["Thành phần thay đổi theo kiểu mix, ví dụ bản \"Mix không điều\" không có hạt điều.", "Kiểm tra hạn sử dụng in trên bao bì khi nhận hàng."]}, "19": {"sum": "Mứt trái cây Boduo dạng hũ 1kg, nhập khẩu Đài Loan, dùng pha trà trái cây và trà sữa, đánh giá 5.0.", "info": ["Xuất xứ Đài Loan, trọng lượng 1kg, hạn sử dụng 18 tháng (theo mô tả shop).", "Shop ghi dùng để pha trà trái cây, trà sữa hoặc làm bánh.", "Có 6 vị, ví dụ vải, ổi, bưởi, hoa hồng."], "note": ["Đây là mứt pha chế dạng sệt, không phải mứt khô bày khay ngày Tết.", "Shop yêu cầu quay video khi mở hàng; không có video thì shop không giải quyết thiếu, sai, vỡ."]}, "44": {"sum": "Khay đựng mứt Tết bằng nhựa có nắp, bán ở shop Yêu thích, có phân loại khay 4 hũ và 6 hũ.", "info": ["Phân loại: khay mứt 6 hũ, khay mứt 4 hũ, khay mứt trắng, khay mứt màu gỗ.", "Theo mô tả shop: chất liệu nhựa, nắp nhựa chống vỡ, khay 6 có kích thước 32,5 x 19 cm."], "note": ["Mô tả của shop có đoạn nói về khay sứ, không khớp với tên sản phẩm là khay nhựa. Nên nhắn hỏi shop chất liệu trước khi đặt.", "Mới bán 779 sản phẩm, 82 đánh giá, ít hơn các món khác trong danh sách."]}, "42": {"sum": "Bao lì xì Tết 2027 Đinh Mùi nhiều mẫu, bán theo gói 50 hoặc 100 cái, đã bán hơn 60 nghìn.", "info": ["Kích thước 16 x 8 cm, nắp 1,5 cm, để vừa tờ 500.000đ dựng đứng; giấy C150; xuất xứ Việt Nam (theo mô tả shop).", "Có hơn 40 mẫu (MIX M1+M2…, Mẫu 1…) và 2 quy cách: 50 cái, 100 cái.", "Kiểm tra ngày 15/12/2026 với mẫu MIX M1+M2: gói 50 cái 17.550đ, gói 100 cái 33.700đ."], "note": ["Giá 17.550đ là của gói 50 cái, không phải 100 cái.", "Bao được chia đều theo các hình trong mẫu bạn chọn, mỗi bọc 10 cái."]}};
+const COMBOS = [
+  {c:"#0B6B5B",tag:"Dưới 200k",t:"Tết gọn nhẹ",d:"Cho phòng trọ, căn hộ nhỏ",ids:[4,26,12,42,36]},
+  {c:"#F2545B",tag:"200k – 500k",t:"Tết đủ đầy",d:"Bày khay mứt, tiếp khách cả Tết",ids:[6,11,22,47,35]},
+  {c:"#FFC94D",tag:"Quà biếu",t:"Biếu sếp & đối tác",d:"Sang, chỉn chu, có túi xách",ids:[27,15,29]}
+];
+const img = p => "img/p"+p.i+".jpg";
+const soldN = s => { const m=String(s||"").replace(",",".").match(/([\d.]+)(k?)/); if(!m) return 0; return parseFloat(m[1])*(m[2]?1000:1); };
+const bdg = p => p.b==="Mall"?'<span class="bdg mall">Mall</span>':p.b==="YT+"?'<span class="bdg yt">Yêu thích+</span>':p.b==="YT"?'<span class="bdg yt">Yêu thích</span>':"";
+const lk = (u) => `href="${u}" target="_blank" rel="nofollow sponsored noopener"`;
+const vnd = n => n.toLocaleString("vi-VN")+"đ";
+const disc = p => p.o>p.p ? Math.round((1-p.p/p.o)*100) : 0;
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fallback = "this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%23F7F1E6%22/%3E%3C/svg%3E'";
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+P.forEach(p=>p.k=norm(p.n+" "+CATN[p.c]));
+
+let saved = [];
+try{ saved = JSON.parse(localStorage.getItem("dn_tet_list")||"[]"); }catch(e){ saved=[]; }
+const persist = ()=>{ try{ localStorage.setItem("dn_tet_list",JSON.stringify(saved)); }catch(e){} };
+let st = {cat:"all",pr:"all",sort:"def",q:"",mall:false};
+
+function heart(on){return `<svg viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>`}
+const link = p => `href="${p.u}" target="_blank" rel="nofollow sponsored noopener"`;
+
+function card(p){
+  const d=disc(p), on=saved.includes(p.i);
+  return `<article class="card">
+    <div class="ph"><a ${link(p)}><img loading="lazy" src="${img(p)}" alt="${esc(p.n)}" onerror="${fallback}"></a>
+      ${d?`<span class="badge">-${d}%</span>`:""}
+      <button class="save ${on?'on':''}" data-save="${p.i}" aria-label="Lưu vào danh sách Tết">${heart(on)}</button></div>
+    <div class="bd"><span class="cat">${CATN[p.c]}</span>
+      <h3><a ${link(p)}>${esc(p.n)}</a></h3>
+      <div><span class="from">từ</span><span class="price">${vnd(p.p)}</span> ${p.o>p.p?`<span class="old">${vnd(p.o)}</span>`:""}</div>
+      <div class="meta"><span class="st">★</span>${p.r.toFixed(1)} · ${esc(p.rv)} đánh giá · Đã bán ${esc(p.sold)}</div>
+      <div class="tags">${bdg(p)}<span class="shop">${esc(p.s)}</span></div>
+      <a class="buy" ${link(p)}>Xem deal trên Shopee →</a></div>
+  </article>`;
+}
+
+function render(){
+  const q=norm(st.q.trim()); const pr=PR.find(x=>x[0]===st.pr);
+  let L=P.filter(p=>(st.cat==="all"||p.c===st.cat)&&(!st.mall||p.b==="Mall")&&p.p>=pr[2]&&p.p<pr[3]&&(!q||q.split(/\s+/).every(w=>p.k.includes(w))));
+  const s=st.sort;
+  if(s==="asc")L.sort((a,b)=>a.p-b.p); else if(s==="desc")L.sort((a,b)=>b.p-a.p); else if(s==="disc")L.sort((a,b)=>disc(b)-disc(a)); else if(s==="rate")L.sort((a,b)=>b.r-a.r||disc(b)-disc(a)); else if(s==="sold")L.sort((a,b)=>soldN(b.sold)-soldN(a.sold));
+  document.getElementById("grid").innerHTML = L.length?L.map(card).join(""):`<div class="empty">Chưa có món nào khớp. Thử từ khoá khác như "bánh", "hạt", "lì xì".</div>`;
+  document.getElementById("count").textContent = L.length+" món";
+  document.querySelectorAll("#cats .chip").forEach(b=>b.classList.toggle("on",b.dataset.c===st.cat));
+  document.querySelectorAll("#prices .chip").forEach(b=>b.classList.toggle("on",b.dataset.p===st.pr));
+  document.getElementById("mallOnly").classList.toggle("on",st.mall);
+}
+
+function renderList(){
+  document.getElementById("cnt").textContent=saved.length;
+  const items=saved.map(i=>P[i]).filter(Boolean);
+  document.getElementById("listItems").innerHTML = items.length? items.map(p=>`<div class="it"><a ${link(p)} style="display:flex;gap:10px;align-items:center;flex:1"><img src="${img(p)}" alt="" onerror="${fallback}"><div>${esc(p.n)}<b>từ ${vnd(p.p)}</b></div></a><button class="x" data-save="${p.i}" aria-label="Bỏ">×</button></div>`).join("") : `<p style="padding:30px 10px;color:var(--muted);text-align:center">Chưa có món nào. Bấm ♡ trên sản phẩm để thêm.</p>`;
+  document.getElementById("sum").textContent = vnd(items.reduce((s,p)=>s+p.p,0));
+}
+
+document.getElementById("cats").innerHTML = CATS.map(c=>`<button class="chip" data-c="${c[0]}">${c[2]} ${c[1]}</button>`).join("");
+document.getElementById("prices").innerHTML = PR.map(c=>`<button class="chip" data-p="${c[0]}">${c[1]}</button>`).join("");
+document.getElementById("footCats").innerHTML = CATS.slice(1).map(c=>`<a href="#shop" data-jump="${c[0]}">${c[1]}</a>`).join("");
+document.getElementById("pickList").innerHTML = PICKS.map(i=>{const p=P[i];const why=(p.b==="Mall"?"Shopee Mall":p.b==="YT+"?"Shop Yêu thích+":p.b==="YT"?"Shop Yêu thích":"★ "+p.r.toFixed(1))+" · đã bán "+p.sold;return `<a class="pick" ${lk(LK.gy[i])}><div class="ph"><img loading="lazy" src="${img(p)}" alt="${esc(p.n)}" onerror="${fallback}"></div><div class="bd"><span class="why">${why}</span><h3>${esc(p.n)}</h3><div class="meta"><span class="st">★</span>${p.r.toFixed(1)}</div><div class="pr"><span class="from">từ</span><span class="price">${vnd(p.p)}</span>${p.o>p.p?`<span class="old">${vnd(p.o)}</span>`:""}</div></div></a>`}).join("");
+document.getElementById("combos").innerHTML = COMBOS.map(c=>{const it=c.ids.map(i=>P[i]);const tot=it.reduce((s,p)=>s+p.p,0),old=it.reduce((s,p)=>s+(p.o||p.p),0);return `<div class="combo" style="--c:${c.c}"><span class="tag">${c.tag}</span><h3>${c.t}</h3><p style="color:var(--muted);font-size:14px;margin-top:-6px">${c.d}</p><ul>${it.map(p=>`<li><a ${lk(LK.cb[p.i])}><img loading="lazy" src="${img(p)}" alt="" onerror="${fallback}"><span>${esc(p.n)}</span><b>từ ${vnd(p.p)}</b></a></li>`).join("")}</ul><div class="tot"><div><small>Tổng ${it.length} món, từ</small><b>${vnd(tot)}</b></div><div style="text-align:right"><small>Giá gốc</small><span class="old">${vnd(old)}</span></div></div></div>`}).join("");
+
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-c]"); if(c){st.cat=c.dataset.c;render();return;}
+  const pp=e.target.closest("[data-p]"); if(pp){st.pr=pp.dataset.p;render();return;}
+  const j=e.target.closest("[data-jump]"); if(j){st.cat=j.dataset.jump;render();}
+  const s=e.target.closest("[data-save]"); if(s){e.preventDefault();const i=+s.dataset.save;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];persist();render();renderList();return;}
+  if(e.target.closest("#mallOnly")){st.mall=!st.mall;render();return;}
+  const bp=e.target.closest("[data-b]"); if(bp){document.getElementById("bAmt").value=bp.dataset.b;budget();return;}
+  const bg=e.target.closest("[data-g]"); if(bg){goal=bg.dataset.g;document.querySelectorAll("#bGoal button").forEach(x=>x.classList.toggle("on",x===bg));budget();return;}
+  const sh=e.target.closest("[data-share]"); if(sh){share(sh.dataset.share);return;}
+  const rv=e.target.closest("[data-rev]"); if(rv){openRev(+rv.dataset.rev);return;}
+  if(e.target.closest("[data-mclose]")){closeRev();return;}
+  const ad=e.target.closest("[data-addall]"); if(ad){sharedIds.forEach(i=>{if(!saved.includes(i))saved.push(i)});persist();render();renderList();toast("Đã thêm "+sharedIds.length+" món vào danh sách của bạn");return;}
+  if(e.target.closest("#openList")){document.getElementById("drawer").classList.add("open");return;}
+  if(e.target.closest("[data-close]")){document.getElementById("drawer").classList.remove("open");}
+});
+document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;render(); if(st.q&&window.scrollY<document.getElementById("shop").offsetTop-200)document.getElementById("shop").scrollIntoView({behavior:"smooth"});});
+document.getElementById("sort").addEventListener("change",e=>{st.sort=e.target.value;render();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("drawer").classList.remove("open");closeRev();}});
+
+// ===== Toast & share =====
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2600);}
+document.getElementById("fbShare").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(SITE);
+async function copyText(s,ok){ try{ await navigator.clipboard.writeText(s); toast(ok); }catch(e){ const ta=document.createElement("textarea"); ta.value=s; document.body.appendChild(ta); ta.select(); let done=false; try{done=document.execCommand("copy");}catch(_){} ta.remove(); toast(done?ok:"Không sao chép được tự động. Link: "+s); } }
+function share(kind){
+  if(kind==="list"){ if(!saved.length){toast("Danh sách đang trống. Bấm ♡ để thêm món trước.");return;}
+    const url=SITE+"#ds-"+saved.join("-");
+    copyText("Danh sách sắm Tết mình chọn ("+saved.length+" món): "+url, "Đã sao chép link danh sách. Dán vào Zalo hoặc Messenger để gửi."); return; }
+  copyText("Sắm Tết cùng Deal Ngon Mỗi Ngày – đồ Tết chọn sẵn trên Shopee: "+SITE, "Đã sao chép link. Dán vào Zalo để gửi.");
+}
+let sharedIds=[];
+function readHash(){
+  const h=(location.hash||"").slice(1); const box=document.getElementById("sharedBox");
+  if(/^ds(-\d+)+$/.test(h)){ sharedIds=[...new Set(h.split("-").slice(1).map(Number).filter(i=>i>=0&&i<P.length))];
+    if(sharedIds.length){ const tot=sharedIds.reduce((s,i)=>s+P[i].p,0);
+      box.innerHTML=`<b>Có người gửi bạn danh sách sắm Tết (${sharedIds.length} món, từ ${vnd(tot)})</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">${sharedIds.map(i=>`<a ${link(P[i])} style="background:#fff;border-radius:10px;padding:6px 10px;font-size:13.5px;border:1px solid var(--line)">${esc(P[i].n)} · từ ${vnd(P[i].p)}</a>`).join("")}</div><button class="sbtn zl" data-addall>Thêm tất cả vào danh sách của tôi</button>`;
+      box.classList.add("on"); setTimeout(()=>document.getElementById("shop").scrollIntoView({behavior:"smooth"}),300); return; } }
+  if(/^rv-\d+$/.test(h)){ const i=+h.slice(3); if(REV[i]) openRev(i); }
+}
+window.addEventListener("hashchange",readHash);
+
+// ===== Budget tool =====
+let goal="nha";
+const GOALS={nha:["banhkeo","hat","mut","trangtri","giadung"],bieu:["quaset","banhkeo","hat"],trangtri:["trangtri","giadung","qua"]};
+function budget(){
+  const B=Math.max(0,Math.floor(+document.getElementById("bAmt").value||0)); const slots=GOALS[goal];
+  const inC=(p,c)=>c==="quaset"?[27,28,29].includes(p.i):p.c===c;
+  const best=c=>P.filter(p=>inC(p,c)).sort((a,b)=>soldN(b.sold)-soldN(a.sold)||b.r-a.r);
+  const minOf=c=>Math.min(...P.filter(p=>inC(p,c)).map(p=>p.p));
+  let left=B, pick=[];
+  slots.forEach((c,k)=>{ const reserve=slots.slice(k+1).reduce((s,cc)=>s+minOf(cc),0); const cand=best(c).find(p=>p.p<=left-reserve)||best(c).find(p=>p.p<=left); if(cand){pick.push(cand);left-=cand.p;} });
+  const tot=pick.reduce((s,p)=>s+p.p,0); const el=document.getElementById("bRes");
+  if(!pick.length){el.innerHTML=`<p style="color:var(--muted)">Ngân sách chưa đủ cho món nào trong nhóm này. Thử tăng số tiền.</p>`;return;}
+  el.innerHTML=`<ul>${pick.map(p=>`<li><a ${lk(p.u2)}><img src="${img(p)}" alt="" onerror="${fallback}"><span>${esc(p.n)}<br><small style="color:var(--muted)">${CATN[p.c]} · đã bán ${esc(p.sold)}</small></span><b>từ ${vnd(p.p)}</b></a></li>`).join("")}</ul><div class="tot"><span>Tổng ${pick.length} món, từ</span><b>${vnd(tot)}</b></div><p class="note2">Còn dư khoảng ${vnd(B-tot)} so với ngân sách ${vnd(B)}.</p>`;
+}
+document.getElementById("bAmt").addEventListener("input",budget);
+
+// ===== Vouchers =====
+const VOU=[["Voucher Xtra toàn sàn","Trang tổng hợp mã giảm giá Voucher Xtra áp dụng cho nhiều shop trên Shopee."],["Siêu Sale Bách Hoá","Khuyến mãi nhóm bánh kẹo, đồ ăn vặt, hàng tiêu dùng – hợp sắm đồ Tết."],["Shopee Mall","Gian hàng chính hãng của các thương hiệu, có ưu đãi riêng."],["Flash Sale","Deal giá sốc theo khung giờ trong ngày, số lượng có hạn."]];
+document.getElementById("vgrid").innerHTML=LK.sm.map((x,k)=>`<a class="vc" ${lk(x[1])}><b>${VOU[k][0]}</b><p>${VOU[k][1]}</p><span>Mở trang mã →</span></a>`).join("");
+
+// ===== Reviews =====
+document.getElementById("rvs").innerHTML=Object.keys(REV).map(Number).map(i=>{const p=P[i];return `<div class="rv"><div class="ph"><img loading="lazy" src="${img(p)}" alt="${esc(p.n)}" onerror="${fallback}"></div><div class="bd"><div class="tags">${bdg(p)}<span class="shop">${esc(p.s)}</span></div><h3>${esc(p.n)}</h3><div class="meta"><span class="st">★</span>${p.r.toFixed(1)} · ${esc(p.rv)} đánh giá · Đã bán ${esc(p.sold)}</div><p style="font-size:14px;color:#55607A">${esc(REV[i].sum)}</p><button class="open" data-rev="${i}">Xem chi tiết</button></div></div>`}).join("");
+function openRev(i){const p=P[i],r=REV[i];document.getElementById("mbox").innerHTML=`<button class="x" data-mclose aria-label="Đóng">×</button><div class="tags">${bdg(p)}<span class="shop">${esc(p.s)}</span></div><h3>${esc(p.n)}</h3><div class="meta"><span class="st">★</span>${p.r.toFixed(1)} · ${esc(p.rv)} đánh giá · Đã bán ${esc(p.sold)} · từ <b style="color:var(--red-d)">${vnd(p.p)}</b></div><h4>Thông tin chính</h4><ul>${r.info.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Lưu ý trước khi đặt</h4><ul>${r.note.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="src">Nguồn: trang sản phẩm và mô tả của shop trên Shopee, xem ngày 15/12/2026. Deal Ngon Mỗi Ngày chưa dùng thử trực tiếp sản phẩm này.</p><a class="buy" ${lk(LK.rv[i])} style="margin-top:14px">Xem sản phẩm trên Shopee →</a>`;document.getElementById("modal").classList.add("open");}
+function closeRev(){document.getElementById("modal").classList.remove("open");}
+
+// Countdown to Mùng 1 Tết Đinh Mùi: 06/02/2027 00:00 giờ Việt Nam
+const TET = Date.UTC(2027,1,5,17,0,0);
+function tick(){const ms=Math.max(0,TET-Date.now());const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);document.getElementById("cd-d").textContent=d;document.getElementById("cd-h").textContent=h;document.getElementById("cd-m").textContent=m;}
+tick(); setInterval(tick,30000);
+
+// petals
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const hero=document.querySelector(".hero");for(let i=0;i<10;i++){const s=document.createElement("div");s.className="petal";const sz=8+Math.random()*10;const col=Math.random()<.6?"#FFC928":"#F7A6B9";s.style.cssText=`left:${Math.random()*100}%;top:-20px;width:${sz}px;height:${sz}px;border-radius:60% 0 60% 0;background:${col};animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*15}s`;hero.appendChild(s);}}
+
+render(); renderList(); budget(); readHash();
+</script>
+</body>
+</html>
