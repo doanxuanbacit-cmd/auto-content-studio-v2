@@ -218,6 +218,61 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-
   .card .meta{font-size:12px}
   .wrap{padding-left:16px;padding-right:16px}
 }
+
+/* shopee-style layout */
+.sx{padding:14px 0 0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.ph2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.ph2 h2{font-size:18px;margin:0}.ph2 h2 em{font-style:normal;color:var(--red)}
+.ph2 .sub,.seeall{font-size:13px;color:var(--muted);font-weight:700}.seeall{color:var(--red)}
+.catgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.ct{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 4px;border-radius:12px;transition:background .15s}
+.ct:hover{background:var(--cream)}
+.ci{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#F7F1E6;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.ci img{width:100%;height:100%;object-fit:cover}
+.cn{font-size:13px;font-weight:700;line-height:1.25;color:var(--ink)}
+.cc{font-size:11.5px;color:var(--muted)}
+.toprow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.toprow::-webkit-scrollbar{display:none}
+.tp{display:flex;flex-direction:column;gap:4px}
+.tim{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#F7F1E6}
+.tim img{width:100%;height:100%;object-fit:cover}
+.tim b{position:absolute;top:0;left:8px;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:6px 6px 8px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.tc{font-size:14px;font-weight:700;color:var(--ink)}
+.ts{font-size:12px;color:var(--muted)}
+.grid{grid-template-columns:repeat(5,1fr);gap:10px}
+.card{position:relative;border-radius:10px}
+.card .cl{position:absolute;inset:0;z-index:1}
+.card .save{z-index:2}
+.card .bd{padding:8px 10px 10px;gap:6px}
+.card h3{font-size:13.5px;font-weight:600;min-height:38px;line-height:1.4}
+.hotb{display:inline-block;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;border-radius:3px;padding:0 4px;margin-right:4px;vertical-align:1px;line-height:16px}
+.mtag{position:absolute;top:8px;left:0;background:#D0011B;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:0 4px 4px 0}
+.mtag.yt{background:#EE4D2D}
+.dtag{position:absolute;bottom:8px;left:8px;background:#FFE97A;color:#B3261E;font-size:11.5px;font-weight:800;padding:2px 6px;border-radius:4px}
+.card .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px}
+.card .price{font-size:16px}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:12px;color:var(--muted)}
+.card .ft .st{color:#F5A623}
+.card:hover{box-shadow:0 6px 18px rgba(30,41,59,.12);transform:translateY(-2px);border-color:var(--red)}
+.bnav{display:none}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}.catgrid{grid-template-columns:repeat(7,minmax(84px,1fr));overflow-x:auto;scrollbar-width:none}}
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr 1fr;gap:8px}
+  .panel{padding:12px;border-radius:12px}
+  .catgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:78px;gap:4px;overflow-x:auto}
+  .catgrid::-webkit-scrollbar{display:none}
+  .ci{width:52px;height:52px}.cn{font-size:12px}.cc{display:none}
+  .toprow{grid-auto-columns:120px}
+  .card .price{font-size:15px}
+  .ph2 h2 em{display:none}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--muted);background:none;border:0;position:relative;font-family:inherit}
+  .bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .bnav i{position:absolute;top:-3px;left:calc(50% + 6px);background:var(--red);color:#fff;font-style:normal;font-size:10px;border-radius:9px;padding:0 5px;line-height:16px}
+  body{padding-bottom:64px}
+  .sharebar,.fab{bottom:74px!important}
+}
 /* badges & meta */
 .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .bdg{font-size:11px;font-weight:800;border-radius:5px;padding:2px 6px;line-height:1.3}
@@ -321,6 +376,24 @@ h1,h2,h3,.brand b,.price,.btn,.buy,.chip,.combo .tot b,.stats b,.countdown b,.ca
       </div>
 </div>
 
+<section id="danhmuc" class="sx">
+  <div class="wrap">
+    <div class="panel">
+      <div class="ph2"><h2>Danh mục</h2><span class="sub">Bấm để xem ngay</span></div>
+      <div class="catgrid" id="catGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section id="topban" class="sx">
+  <div class="wrap">
+    <div class="panel">
+      <div class="ph2"><h2>Top bán chạy <em>mỗi danh mục</em></h2><a href="#shop" class="seeall" data-jump="all">Xem tất cả →</a></div>
+      <div class="toprow" id="topRow"></div>
+    </div>
+  </div>
+</section>
+
 <section id="picks">
   <div class="wrap">
     <div class="sh"><div><h2>Deal Ngon <em>gợi ý</em></h2><p>6 món đáng mua nhất mùa Tết này, chọn theo độ bán chạy, điểm đánh giá và mức giảm.</p></div></div>
@@ -330,7 +403,7 @@ h1,h2,h3,.brand b,.price,.btn,.buy,.chip,.combo .tot b,.stats b,.countdown b,.ca
 
 <section id="shop" style="padding-top:20px">
   <div class="wrap">
-    <div class="sh"><div><h2>Tất cả món <em>bán chạy</em></h2><p>Bấm ♡ để đưa món vào danh sách Tết của bạn, cộng tiền tự động.</p></div></div>
+    <div class="sh"><div><h2>Gợi ý <em>hôm nay</em></h2><p>Cuộn xuống là tự hiện thêm món. Bấm ♡ để đưa món vào danh sách Tết, cộng tiền tự động.</p></div></div>
     <div class="sharedbox" id="sharedBox"></div>
     <div class="toolbar">
       <div class="chips" id="cats"></div>
@@ -419,6 +492,14 @@ h1,h2,h3,.brand b,.price,.btn,.buy,.chip,.combo .tot b,.stats b,.countdown b,.ca
   </div>
 </section>
 
+<nav class="bnav" aria-label="Điều hướng nhanh">
+  <a href="#top"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
+  <a href="#danhmuc"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Danh mục</a>
+  <a href="#topban"><svg viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5C10 10 11 9 12 3Z"/><path d="M8 18h8"/></svg>Bán chạy</a>
+  <a href="#sanma"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4a2 2 0 0 0 0-4V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M10 3v14"/></svg>Mã giảm</a>
+  <button type="button" id="bnList"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>Danh sách<i id="bnCnt">0</i></button>
+</nav>
+
 <footer>
   <div class="wrap">
     <div class="cols">
@@ -479,6 +560,7 @@ let saved = [];
 try{ saved = JSON.parse(localStorage.getItem("dn_tet_list")||"[]"); }catch(e){ saved=[]; }
 const persist = ()=>{ try{ localStorage.setItem("dn_tet_list",JSON.stringify(saved)); }catch(e){} };
 let st = {cat:"all",pr:"all",sort:"sold",q:"",mall:false,n:24};
+let io=null;
 
 function heart(on){return `<svg viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>`}
 const link = p => `href="${p.u}" target="_blank" rel="nofollow sponsored noopener"`;
@@ -486,15 +568,16 @@ const link = p => `href="${p.u}" target="_blank" rel="nofollow sponsored noopene
 function card(p){
   const d=disc(p), on=saved.includes(p.i);
   return `<article class="card">
-    <div class="ph"><a ${link(p)}><img loading="lazy" src="${img(p)}" alt="${esc(p.n)}" onerror="${fallback}"></a>
-      ${d?`<span class="badge">-${d}%</span>`:(soldN(p.sold)>=50000?`<span class="badge hot">Bán chạy</span>`:"")}
+    <a class="cl" ${link(p)} aria-label="${esc(p.n)}"></a>
+    <div class="ph"><img loading="lazy" src="${img(p)}" alt="${esc(p.n)}" onerror="${fallback}">
+      ${p.b==="Mall"?`<span class="mtag">Mall</span>`:p.b?`<span class="mtag yt">Yêu thích+</span>`:""}
+      ${d?`<span class="dtag">-${d}%</span>`:""}
       <button class="save ${on?'on':''}" data-save="${p.i}" aria-label="Lưu vào danh sách Tết">${heart(on)}</button></div>
-    <div class="bd"><span class="cat">${CATN[p.c]}</span>
-      <h3><a ${link(p)}>${esc(p.n)}</a></h3>
-      <div><span class="from">từ</span><span class="price">${vnd(p.p)}</span> ${p.o>p.p?`<span class="old">${vnd(p.o)}</span>`:""}</div>
-      <div class="meta">${p.r!=null?`<span class="st">★</span>${p.r.toFixed(1)} · ${esc(p.rv)} đánh giá · `:""}Đã bán ${esc(p.sold)}</div>
-      <div class="tags">${bdg(p)}<span class="shop">${esc(p.s)}</span></div>
-      <a class="buy" ${link(p)}><span class="bl">Xem deal trên Shopee</span><span class="bs">Xem deal</span> →</a></div>
+    <div class="bd">
+      <h3>${soldN(p.sold)>=50000?`<span class="hotb">Bán chạy</span>`:""}${esc(p.n)}</h3>
+      <div class="pr"><span class="from">từ</span><span class="price">${vnd(p.p)}</span>${p.o>p.p?` <span class="old">${vnd(p.o)}</span>`:""}</div>
+      <div class="ft">${p.r!=null?`<span class="rt"><span class="st">★</span>${p.r.toFixed(1)}</span>`:"<span></span>"}<span class="sd">Đã bán ${esc(p.sold)}</span></div>
+    </div>
   </article>`;
 }
 
@@ -503,15 +586,16 @@ function render(){
   let L=P.filter(p=>(st.cat==="all"||p.c===st.cat)&&(!st.mall||p.b==="Mall")&&p.p>=pr[2]&&p.p<pr[3]&&(!q||q.split(/\s+/).every(w=>p.k.includes(w))));
   const s=st.sort;
   if(s==="asc")L.sort((a,b)=>a.p-b.p); else if(s==="desc")L.sort((a,b)=>b.p-a.p); else if(s==="disc")L.sort((a,b)=>disc(b)-disc(a)); else if(s==="rate")L.sort((a,b)=>(b.r||0)-(a.r||0)||disc(b)-disc(a)); else if(s==="sold")L.sort((a,b)=>soldN(b.sold)-soldN(a.sold));
-  document.getElementById("grid").innerHTML = L.length?L.slice(0,st.n).map(card).join("")+(L.length>st.n?`<div class="more"><button class="btn btn-ghost" data-more>Xem thêm ${Math.min(24,L.length-st.n)} món (còn ${L.length-st.n})</button></div>`:""):`<div class="empty">Chưa có món nào khớp. Thử từ khoá khác như "bánh", "hạt", "lì xì".</div>`;
+  document.getElementById("grid").innerHTML = L.length?L.slice(0,st.n).map(card).join("")+(L.length>st.n?`<div class="more" id="moreSentinel"><button class="btn btn-ghost" data-more>Xem thêm ${Math.min(24,L.length-st.n)} món (còn ${L.length-st.n})</button></div>`:""):`<div class="empty">Chưa có món nào khớp. Thử từ khoá khác như "bánh", "hạt", "lì xì".</div>`;
   document.getElementById("count").textContent = L.length+" món";
+  if("IntersectionObserver" in window){ if(!io) io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ st.n+=24; render(); } },{rootMargin:"600px"}); io.disconnect(); const s=document.getElementById("moreSentinel"); if(s) io.observe(s); }
   document.querySelectorAll("#cats .chip").forEach(b=>b.classList.toggle("on",b.dataset.c===st.cat));
   document.querySelectorAll("#prices .chip").forEach(b=>b.classList.toggle("on",b.dataset.p===st.pr));
   document.getElementById("mallOnly").classList.toggle("on",st.mall);
 }
 
 function renderList(){
-  document.getElementById("cnt").textContent=saved.length;
+  document.getElementById("cnt").textContent=saved.length; const bc=document.getElementById("bnCnt"); if(bc) bc.textContent=saved.length;
   const items=saved.map(i=>P[i]).filter(Boolean);
   document.getElementById("listItems").innerHTML = items.length? items.map(p=>`<div class="it"><a ${link(p)} style="display:flex;gap:10px;align-items:center;flex:1"><img src="${img(p)}" alt="" onerror="${fallback}"><div>${esc(p.n)}<b>từ ${vnd(p.p)}</b></div></a><button class="x" data-save="${p.i}" aria-label="Bỏ">×</button></div>`).join("") : `<p style="padding:30px 10px;color:var(--muted);text-align:center">Chưa có món nào. Bấm ♡ trên sản phẩm để thêm.</p>`;
   document.getElementById("sum").textContent = vnd(items.reduce((s,p)=>s+p.p,0));
@@ -521,6 +605,9 @@ const CNT={};P.forEach(p=>CNT[p.c]=(CNT[p.c]||0)+1);CNT.all=P.length;
 const chipC=c=>`<button class="chip" data-c="${c[0]}">${c[2]} ${c[1]} <small style="opacity:.6;font-weight:700">${CNT[c[0]]||0}</small></button>`;
 document.getElementById("cats").innerHTML = chipC(CATS[0])+`<span class="cgl">Đồ Tết</span>`+CATS.filter(c=>TETC.includes(c[0])).map(chipC).join("")+`<span class="cgl">Mua sắm hằng ngày</span>`+CATS.filter(c=>c[0]!=="all"&&!TETC.includes(c[0])).map(chipC).join("");
 document.getElementById("prices").innerHTML = PR.map(c=>`<button class="chip" data-p="${c[0]}">${c[1]}</button>`).join("");
+const topOf=c=>P.filter(p=>p.c===c).sort((a,b)=>soldN(b.sold)-soldN(a.sold))[0];
+document.getElementById("catGrid").innerHTML = CATS.slice(1).map(c=>{const p=topOf(c[0]);return `<a href="#shop" class="ct" data-jump="${c[0]}"><span class="ci"><img loading="lazy" src="${p?img(p):""}" alt=""></span><span class="cn">${c[1]}</span><span class="cc">${CNT[c[0]]||0} món</span></a>`;}).join("");
+document.getElementById("topRow").innerHTML = CATS.slice(1).map(c=>{const p=topOf(c[0]);if(!p)return "";return `<a href="#shop" class="tp" data-jump="${c[0]}"><span class="tim"><img loading="lazy" src="${img(p)}" alt=""><b>TOP</b></span><span class="tc">${c[1]}</span><span class="ts">Bán ${esc(p.sold)}</span></a>`;}).join("");
 document.getElementById("footCats").innerHTML = CATS.slice(1).map(c=>`<a href="#shop" data-jump="${c[0]}">${c[1]}</a>`).join("");
 document.getElementById("pickList").innerHTML = PICKS.map(i=>{const p=P[i];const why=(p.b==="Mall"?"Shopee Mall":p.b==="YT+"?"Shop Yêu thích+":p.b==="YT"?"Shop Yêu thích":"★ "+p.r.toFixed(1))+" · đã bán "+p.sold;return `<a class="pick" ${lk(LK.gy[i])}><div class="ph"><img loading="lazy" src="${img(p)}" alt="${esc(p.n)}" onerror="${fallback}"></div><div class="bd"><span class="why">${why}</span><h3>${esc(p.n)}</h3><div class="meta"><span class="st">★</span>${p.r.toFixed(1)}</div><div class="pr"><span class="from">từ</span><span class="price">${vnd(p.p)}</span>${p.o>p.p?`<span class="old">${vnd(p.o)}</span>`:""}</div></div></a>`}).join("");
 document.getElementById("combos").innerHTML = COMBOS.map(c=>{const it=c.ids.map(i=>P[i]);const tot=it.reduce((s,p)=>s+p.p,0),old=it.reduce((s,p)=>s+(p.o||p.p),0);return `<div class="combo" style="--c:${c.c}"><span class="tag">${c.tag}</span><h3>${c.t}</h3><p style="color:var(--muted);font-size:14px;margin-top:-6px">${c.d}</p><ul>${it.map(p=>`<li><a ${lk(LK.cb[p.i])}><img loading="lazy" src="${img(p)}" alt="" onerror="${fallback}"><span>${esc(p.n)}</span><b>từ ${vnd(p.p)}</b></a></li>`).join("")}</ul><div class="tot"><div><small>Tổng ${it.length} món, từ</small><b>${vnd(tot)}</b></div><div style="text-align:right"><small>Giá gốc</small><span class="old">${vnd(old)}</span></div></div></div>`}).join("");
@@ -538,6 +625,7 @@ document.addEventListener("click",e=>{
   const rv=e.target.closest("[data-rev]"); if(rv){openRev(+rv.dataset.rev);return;}
   if(e.target.closest("[data-mclose]")){closeRev();return;}
   const ad=e.target.closest("[data-addall]"); if(ad){sharedIds.forEach(i=>{if(!saved.includes(i))saved.push(i)});persist();render();renderList();toast("Đã thêm "+sharedIds.length+" món vào danh sách của bạn");return;}
+  if(e.target.closest("#bnList")){document.getElementById("drawer").classList.add("open");return;}
   if(e.target.closest("#openList")){document.getElementById("drawer").classList.add("open");return;}
   if(e.target.closest("[data-close]")){document.getElementById("drawer").classList.remove("open");}
 });
